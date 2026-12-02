@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1100">
+<defs>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf4e7"/><stop offset=".62" stop-color="#f0e2c9"/><stop offset="1" stop-color="#e4ccaa"/></linearGradient>
+ <radialGradient id="sunGlow"><stop stop-color="#fff5d5" stop-opacity=".92"/><stop offset=".38" stop-color="#f3d091" stop-opacity=".52"/><stop offset="1" stop-color="#d89a50" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9d966e"/><stop offset="1" stop-color="#6f7455"/></linearGradient>
+ <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3a078"/><stop offset="1" stop-color="#857653"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d4b989"/><stop offset="1" stop-color="#a88a64"/></linearGradient>
+ <pattern id="grain" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="1" fill="#9d7445" opacity=".14"/><circle cx="33" cy="38" r=".8" fill="#9d7445" opacity=".12"/></pattern>
+</defs>
+<rect width="850" height="1100" fill="url(#paper)"/><rect width="850" height="1100" fill="url(#grain)" opacity=".55"/>
+<!-- open, pale centre for comfortable reading -->
+<ellipse cx="350" cy="470" rx="430" ry="500" fill="#fffaf0" opacity=".22"/>
+<!-- evening sky and distant hills -->
+<circle cx="735" cy="715" r="210" fill="url(#sunGlow)"/><circle cx="735" cy="715" r="45" fill="#efc77f" opacity=".88"/>
+<path d="M470 865 C540 790 610 790 665 815 C735 850 793 806 850 770 V1100 H455Z" fill="#b9a47a" opacity=".48"/>
+<path d="M500 922 C585 832 667 844 719 882 C780 925 817 889 850 858 V1100 H478Z" fill="url(#hillA)" opacity=".64"/>
+<path d="M555 975 C627 900 696 911 748 947 C797 980 824 958 850 935 V1100 H540Z" fill="url(#hillB)" opacity=".72"/>
+<!-- winding river -->
+<path d="M690 825 C650 852 635 888 670 922 C700 953 770 960 747 1002 C731 1030 694 1052 683 1100 H850 V840 C807 866 752 861 690 825Z" fill="url(#water)" opacity=".82"/>
+<path d="M688 877 C716 891 747 894 773 881 M672 932 C704 946 738 944 763 930 M710 1007 C746 998 785 1010 819 1023 M708 1062 C753 1049 800 1068 835 1078" fill="none" stroke="#fff0ca" stroke-width="6" stroke-linecap="round" opacity=".62"/>
+<!-- distant willow clusters -->
+<g fill="#747b56" opacity=".56">
+ <ellipse cx="560" cy="816" rx="42" ry="19"/><ellipse cx="590" cy="795" rx="38" ry="18"/><ellipse cx="624" cy="815" rx="45" ry="18"/>
+ <ellipse cx="670" cy="842" rx="38" ry="16"/><ellipse cx="775" cy="825" rx="42" ry="18"/>
+</g>
+<g fill="none" stroke="#775435" stroke-width="7" stroke-linecap="round" opacity=".7">
+ <path d="M811 900 C790 824 803 754 795 684 C789 621 804 568 835 514"/>
+ <path d="M801 730 C756 699 733 655 718 604 M803 682 C839 644 846 598 840 556 M795 780 C754 748 722 729 687 716"/>
+</g>
+<g fill="#80865d" opacity=".68">
+ <ellipse cx="710" cy="595" rx="28" ry="13" transform="rotate(27 710 595)"/><ellipse cx="733" cy="620" rx="30" ry="14" transform="rotate(-18 733 620)"/>
+ <ellipse cx="752" cy="574" rx="32" ry="14" transform="rotate(16 752 574)"/><ellipse cx="774" cy="630" rx="31" ry="14" transform="rotate(-26 774 630)"/>
+ <ellipse cx="800" cy="570" rx="32" ry="15" transform="rotate(24 800 570)"/><ellipse cx="828" cy="530" rx="31" ry="15" transform="rotate(-32 828 530)"/>
+ <ellipse cx="832" cy="611" rx="32" ry="15" transform="rotate(20 832 611)"/><ellipse cx="778" cy="668" rx="31" ry="13" transform="rotate(24 778 668)"/>
+</g>
+<!-- restrained botanical framing -->
+<g fill="none" stroke="#8c7854" stroke-width="3" stroke-linecap="round" opacity=".32">
+ <path d="M-5 72 C62 90 89 66 137 24 M5 150 C56 142 91 120 122 86 M850 70 C804 94 785 70 749 32"/>
+ <path d="M-4 1080 C46 1042 73 1012 93 968 M850 1002 C816 1036 800 1066 788 1100"/>
+</g>
+<g fill="#88916b" opacity=".42">
+ <ellipse cx="62" cy="86" rx="28" ry="11" transform="rotate(25 62 86)"/>
+ <ellipse cx="108" cy="42" rx="30" ry="11" transform="rotate(-35 108 42)"/>
+ <ellipse cx="62" cy="149" rx="28" ry="11" transform="rotate(-15 62 149)"/>
+ <ellipse cx="786" cy="58" rx="29" ry="12" transform="rotate(24 786 58)"/>
+</g>
+<g fill="#fff9ed" stroke="#c5a574" stroke-width="1.5" opacity=".75">
+ <g transform="translate(40 1015) scale(.58)"><ellipse cy="-19" rx="11" ry="22"/><ellipse cy="19" rx="11" ry="22"/><ellipse cx="-19" rx="22" ry="11"/><ellipse cx="19" rx="22" ry="11"/><circle r="8" fill="#d9b477"/></g>
+ <g transform="translate(810 930) scale(.55)"><ellipse cy="-19" rx="11" ry="22"/><ellipse cy="19" rx="11" ry="22"/><ellipse cx="-19" rx="22" ry="11"/><ellipse cx="19" rx="22" ry="11"/><circle r="8" fill="#d9b477"/></g>
+</g>
+<rect x="18" y="18" width="814" height="1064" fill="none" stroke="#b48b55" stroke-opacity=".34" stroke-width="2"/>
+</svg>
