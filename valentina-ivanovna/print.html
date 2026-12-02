@@ -9,13 +9,13 @@ body{margin:0;background:#33251d;color:var(--ink);font-family:'Cormorant Garamon
 .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:14px;background:#211812;border-bottom:1px solid #8a653d}
 .toolbar a,.toolbar button{display:inline-block;padding:11px 18px;border:1px solid #b38a52;border-radius:4px;background:linear-gradient(135deg,#79512f,#3e281b);color:#fff0d4;text-decoration:none;font:600 11px Montserrat;cursor:pointer}
 #pages{max-width:980px;margin:26px auto;padding:0 20px}
-.sheet{position:relative;background:linear-gradient(rgba(240,228,206,.10),rgba(240,228,206,.20)),url('assets/river-birch.webp') 85% center/cover no-repeat;margin:0 auto 24px;padding:56px 74px 48px;box-shadow:0 16px 46px #0007;border:1px solid #c8ae87;min-height:1100px}
+.sheet{position:relative;background:linear-gradient(rgba(250,246,238,.88),rgba(250,246,238,.92)),url('assets/river-birch.webp') 85% center/cover no-repeat;margin:0 auto 24px;padding:56px 74px 48px;box-shadow:0 16px 46px #0007;border:1px solid #c8ae87;min-height:1100px}
 .sheet:before{content:'';position:absolute;inset:12px;border:1px solid #c8ae87;pointer-events:none}
 .eyebrow{font:600 10px Montserrat;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
 h1{font:600 38px/1.05 'Cormorant Garamond',serif;margin:16px 0 18px;color:#3b291e}
 p{font:400 19px/1.48 'Cormorant Garamond',serif;margin:0 0 13px;orphans:3;widows:3}
 .rule{width:80px;height:1px;background:var(--gold);margin:18px 0 30px}
-.cover-sheet{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background-image:linear-gradient(rgba(240,228,206,.06),rgba(240,228,206,.14)),url('assets/book-ornament.svg'),url('assets/river-birch.webp');background-position:center,center 8%,85% center;background-size:cover,52% auto,cover;background-repeat:no-repeat}
+.cover-sheet{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background-image:linear-gradient(rgba(250,246,238,.82),rgba(250,246,238,.88)),url('assets/book-ornament.svg'),url('assets/river-birch.webp');background-position:center,center 8%,85% center;background-size:cover,52% auto,cover;background-repeat:no-repeat}
 .cover-sheet h1{font:600 78px/.95 'Cormorant Garamond';margin:28px 0 12px;max-width:700px}
 .cover-sheet h2{font:500 32px 'Cormorant Garamond';color:#80613e;margin:0}
 .cover-sheet .rule{margin:28px auto}
@@ -24,8 +24,8 @@ p{font:400 19px/1.48 'Cormorant Garamond',serif;margin:0 0 13px;orphans:3;widows
 .cover-description{max-width:540px;margin:42px auto 0}
 .cover-foot{position:absolute;bottom:55px;left:0;right:0;font:10px Montserrat;letter-spacing:2px;color:var(--muted)}
 .audio-ref{border-left:3px solid var(--gold);background:#e8d8bd;padding:11px 14px;margin:0 0 24px;font:11px Montserrat;color:#80613e}
-.chapter-sheet{background-image:linear-gradient(rgba(240,228,206,.12),rgba(240,228,206,.22)),url('assets/river-birch.webp') 85% center}
-.chapter-sheet:nth-child(5){background-image:linear-gradient(rgba(240,228,206,.12),rgba(240,228,206,.24)),url('assets/family-tree-scene.svg'),url('assets/river-birch.webp');background-position:center,right 0% center,85% center;background-repeat:no-repeat;background-size:cover,34% auto,cover}
+.chapter-sheet{background-image:linear-gradient(rgba(250,246,238,.88),rgba(250,246,238,.92)),url('assets/river-birch.webp') 85% center}
+.chapter-sheet:nth-child(5){background-image:linear-gradient(rgba(250,246,238,.90),rgba(250,246,238,.94)),url('assets/family-tree-scene.svg'),url('assets/river-birch.webp');background-position:center,right 0% center,85% center;background-repeat:no-repeat;background-size:cover,34% auto,cover}
  .hand-notes{margin-top:18px;padding:8px 0 0;border-top:1px solid #b99b70;font:italic 16px 'Cormorant Garamond';color:#80613e}
 .writing-lines{margin-top:8px} .writing-lines i{display:block;height:19px;border-bottom:1px solid #c8ae87}
 footer{display:flex;justify-content:space-between;margin-top:35px;padding-top:20px;border-top:1px solid #c8ae87;font:10px Montserrat;letter-spacing:1px;color:#967d60}
@@ -44,6 +44,11 @@ footer{display:flex;justify-content:space-between;margin-top:35px;padding-top:20
   .hand-notes{margin-top:14px}
   .writing-lines i{height:16px} .sheet:last-child{break-after:auto!important;page-break-after:auto!important}
 }
+
+/* Keep the watercolor scenery pale behind all printed text */
+.sheet{color:#33251d}
+.sheet p{color:#33251d;text-shadow:0 1px 0 rgba(255,252,246,.25)}
+.sheet h1,.sheet h2{color:#30231c}
 </style></head>
 <body>
 <div class="toolbar"><a href="./">← Вернуться к электронной книге</a><a href="book-print.pdf" download>Скачать PDF</a><button type="button" onclick="window.print()">Печать / Сохранить в PDF</button></div>
@@ -70,3 +75,5 @@ root.innerHTML=chapters.map((c,i)=>{
 
 
 
+
+[executed on device: Alla (2b93dc07-d9ae-4992-958e-f730273f8065)]
