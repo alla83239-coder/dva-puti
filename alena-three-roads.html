@@ -8,6 +8,24 @@
 .shell{max-width:1180px;margin:auto;padding:22px;display:grid;grid-template-columns:280px 1fr;gap:22px}.side{position:sticky;top:18px;align-self:start;background:linear-gradient(160deg,#44202d,#293d33);color:#f8ecd8;border:1px solid #b58b51;border-radius:20px;padding:22px;box-shadow:0 15px 40px #0005}.brand{font-family:Georgia,serif;color:#e5c27e;font-size:26px}.side p{font-size:12px;color:#e0d2bd}.nav{display:grid;gap:8px;margin:20px 0}.nav button,.action{border:1px solid #a77c49;border-radius:12px;padding:11px 13px;background:linear-gradient(145deg,#854352,#4f2634);color:#fff3df;text-align:left;font:600 12px Montserrat;cursor:pointer;box-shadow:0 4px 0 #2c1820}.nav button.active{background:linear-gradient(145deg,#627b61,#314b3d)}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{background:#d6bd91;color:#33251f;border:0;border-radius:9px;padding:8px 10px;font:600 11px Montserrat;cursor:pointer}
 main{min-width:0}.cover,.chapter{background:var(--paper);border:1px solid #c5a36d;border-radius:20px;box-shadow:0 18px 45px #0004;overflow:hidden}.cover{padding:42px;text-align:center;background:radial-gradient(circle at 50% 20%,#fff8e9,#e7d5b9 70%)}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#8b6940;font-size:10px;font-weight:700}.cover h1{font:42px/1.15 Georgia,serif;color:var(--wine);margin:16px 0}.cover .sub{font:italic 20px Georgia;color:var(--green)}.portraits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px auto;max-width:760px}.portrait{border:1px solid #b38d58;border-radius:14px;padding:8px;background:#fff9ed}.portrait img{width:100%;height:185px;object-fit:cover;filter:grayscale(1) sepia(.35) contrast(.9);border-radius:8px}.portrait b{display:block;color:var(--wine);font-size:12px;margin-top:8px}.cover .desc{max-width:680px;margin:18px auto;color:#625345}.action{display:inline-block;text-decoration:none;padding:13px 22px;margin:5px;text-align:center}.chapter{padding:34px;margin-top:20px;scroll-margin-top:20px}.chapter h2{font:30px Georgia,serif;color:var(--wine);line-height:1.2;margin:0 0 10px}.chapter h3{font:21px Georgia,serif;color:var(--green);margin:28px 0 8px}.chapter h4{font-size:14px;color:#825c38;margin:22px 0 5px}.intro{color:#655548;font-style:italic}.entry{padding:13px 16px;margin:12px 0;background:#fff9ee;border-left:3px solid var(--gold);border-radius:0 12px 12px 0}.entry h4{margin:0 0 6px;font-size:14px}.entry p{margin:0}.note{background:#e8dfcc;padding:16px;border-radius:12px;margin:18px 0}.summary{background:#e4e6d9;border:1px solid #aab49b;padding:18px;border-radius:14px;margin-top:20px}.small{font-size:12px;color:#766758}.hidden{display:none}.audio{padding:18px;background:#3d4b3e;color:#fff4e2;border-radius:14px;margin-top:16px}.audio audio{width:100%}a{color:#77404a}@media(max-width:800px){.shell{display:block;padding:10px}.side{position:relative;top:0;margin-bottom:12px}.nav{grid-template-columns:1fr 1fr}.cover{padding:24px 16px}.cover h1{font-size:32px}.portraits{grid-template-columns:repeat(2,1fr)}.portrait img{height:170px}.chapter{padding:22px 17px}.chapter h2{font-size:26px}}
 @media print{body{background:white}.shell{display:block;padding:0}.side,.tools,.action{display:none!important}.cover,.chapter{box-shadow:none;break-inside:avoid;margin:0 0 12px}.chapter{break-before:page}.entry{break-inside:avoid}}
+</style><style id="book-pagination">
+body{overflow-x:hidden}.shell{max-width:1380px;grid-template-columns:250px minmax(0,1fr);align-items:start}
+main{position:relative;min-height:78vh}.chapter,.cover{margin-top:0;min-height:72vh}
+.book-screen{display:none;animation:pageIn .35s ease both}.book-screen.is-active{display:block}
+@keyframes pageIn{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:none}}
+.pagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:14px 18px;background:linear-gradient(120deg,#3b2027,#283b31);border:1px solid #b68b4d;border-radius:16px;color:#f8ecd8;box-shadow:0 12px 30px #0004}
+.pagebar button{border:1px solid #c39b60;background:linear-gradient(145deg,#854352,#4f2634);color:#fff3df;border-radius:12px;padding:11px 18px;font:600 12px Montserrat;cursor:pointer;box-shadow:0 4px 0 #2c1820}
+.pagebar button:disabled{opacity:.35;cursor:not-allowed}.pagecount{font-size:12px;color:#f2d9a8;letter-spacing:.08em}
+.page-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:10px 0}.page-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#a98c65;cursor:pointer}.page-dots button.active{background:#7d3547;transform:scale(1.45)}
+.chapter .entry{min-height:36vh;padding:24px 28px}.chapter .entry p{line-height:1.9}.personal-note{margin-top:14px!important;padding:14px 16px;background:#eee3d1;border-radius:10px;border-left:3px solid var(--green);color:#43362d}
+.page-kicker{display:flex;align-items:center;gap:10px;color:#8b6940;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.page-kicker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#bd9655,transparent)}
+.cover .portraits{grid-template-columns:repeat(2,minmax(120px,190px));justify-content:center}
+.portrait img{height:210px;object-fit:cover}.pair-art{display:block;width:min(100%,760px);max-height:430px;object-fit:cover;margin:18px auto;border:1px solid #b58b51;border-radius:16px;filter:grayscale(1) sepia(.24) contrast(.96);box-shadow:0 12px 30px #4b322b33}
+.page-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);gap:22px;align-items:center;margin:18px 0}
+.page-hero img{width:100%;border-radius:16px;filter:grayscale(1) sepia(.3);border:1px solid #b58b51}
+@media(max-width:800px){.shell{display:block}.pagebar{position:sticky;bottom:8px;z-index:5}.page-hero{grid-template-columns:1fr}.chapter .entry{padding:18px}.cover .portraits{grid-template-columns:repeat(2,1fr)}}
+@media print{.book-screen{display:block!important;break-after:page}.pagebar,.page-dots{display:none!important}}
 </style></head><body><div class="shell">
 <aside class="side"><div class="brand">Между строк</div><p>Личная книга расклада<br>«Куда ведут три дороги?»</p><div class="nav" id="nav">
 <button class="active" data-go="cover">✦ Обложка</button>
@@ -92,4 +110,35 @@ main{min-width:0}.cover,.chapter{background:var(--paper);border:1px solid #c5a36
 function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const style=document.createElement('style');style.textContent='body.large main{font-size:18px}';document.head.appendChild(style);
+</script><script id="screen-navigation">
+(()=>{
+ const main=document.querySelector('main'); if(!main||main.dataset.paginated)return; main.dataset.paginated='1';
+ const source=[...main.children], screens=[], sectionFirst={};
+ const add=(node,section)=>{const s=document.createElement('section');s.className='book-screen';s.dataset.section=section||'cover';s.append(node);screens.push(s);main.append(s);};
+ for(const sec of source){
+   const id=sec.id||'cover'; sectionFirst[id]=screens.length;
+   if(id==='cover'){add(sec,'cover');continue;}
+   if(sec.classList.contains('chapter')){
+     const children=[...sec.children], head=children.filter(n=>!n.classList.contains('entry')&&!n.classList.contains('summary'));
+     const entries=children.filter(n=>n.classList.contains('entry'));
+     const summary=children.filter(n=>n.classList.contains('summary'));
+     const intro=document.createElement('div');intro.className='chapter';head.forEach(n=>intro.append(n.cloneNode(true)));
+     const introScreen=document.createElement('section');introScreen.className='book-screen';introScreen.dataset.section=id;introScreen.append(intro);screens.push(introScreen);main.append(introScreen);
+     entries.forEach((entry,i)=>{const wrap=document.createElement('section');wrap.className='chapter';const kicker=document.createElement('div');kicker.className='page-kicker';kicker.textContent='Подробный разбор · '+(i+1)+' / '+entries.length;wrap.append(kicker,entry);const screen=document.createElement('section');screen.className='book-screen';screen.dataset.section=id;screen.append(wrap);screens.push(screen);main.append(screen)});
+     summary.forEach(node=>{const wrap=document.createElement('section');wrap.className='chapter';wrap.append(node);const screen=document.createElement('section');screen.className='book-screen';screen.dataset.section=id;screen.append(wrap);screens.push(screen)});
+   } else {add(sec,id)}
+   sec.remove();
+ }
+ const bar=document.createElement('div');bar.className='pagebar';bar.innerHTML='<button type="button" id="prevPage">‹ Назад</button><div class="pagecount" id="pageCount"></div><button type="button" id="nextPage">Далее ›</button>';
+ const dots=document.createElement('div');dots.className='page-dots';dots.setAttribute('aria-label','Переход по страницам');
+ const dotBtns=screens.map((_,i)=>{const b=document.createElement('button');b.type='button';b.title='Страница '+(i+1);b.addEventListener('click',()=>show(i));dots.append(b);return b});
+ main.append(bar,dots);
+ let current=0;
+ function show(i){current=Math.max(0,Math.min(screens.length-1,i));screens.forEach((s,n)=>s.classList.toggle('is-active',n===current));dotBtns.forEach((b,n)=>b.classList.toggle('active',n===current));document.getElementById('pageCount').textContent=(current+1)+' / '+screens.length+' · '+(screens[current].dataset.section==='cover'?'Обложка':screens[current].dataset.section);document.getElementById('prevPage').disabled=current===0;document.getElementById('nextPage').disabled=current===screens.length-1;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===screens[current].dataset.section));window.scrollTo({top:0,behavior:'smooth'})}
+ document.getElementById('prevPage').addEventListener('click',()=>show(current-1));document.getElementById('nextPage').addEventListener('click',()=>show(current+1));
+ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{const i=sectionFirst[b.dataset.go];if(i!==undefined)show(i)}));
+ document.querySelectorAll('.action[onclick*="go("]').forEach(b=>{const m=b.getAttribute('onclick').match(/go\('([^']+)'\)/);if(m)b.onclick=()=>show(sectionFirst[m[1]]??0)});
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
+ show(0);
+})();
 </script></body></html>
