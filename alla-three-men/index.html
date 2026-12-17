@@ -340,6 +340,8 @@ panoramaHeads.forEach((head,idx)=>{
   addScreen(head.textContent.trim()+suffix,'БОЛЬШАЯ ПАНОРАМА · '+(idx+1)+' ИЗ '+panoramaHeads.length,paragraphs.slice(i,i+2));
  }
 });
+const panoramaQuote=panorama.querySelector(':scope > .quote');
+if(panoramaQuote)addScreen('Тебе не нужно выбирать между тремя ожиданиями','БОЛЬШАЯ ПАНОРАМА · ГЛАВНАЯ МЫСЛЬ',[panoramaQuote]);
 splitByH3(byTitle('Практические ориентиры'),'ПРАКТИЧЕСКИЕ ОРИЕНТИРЫ',2);
 
 const ending=byTitle('Заключение');
