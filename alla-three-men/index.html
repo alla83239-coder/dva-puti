@@ -38,6 +38,13 @@ body{margin:0;background:#e6dfd1;color:var(--ink);font:14px/1.58 Montserrat,Aria
 .page .panorama{margin:0;padding:14px 16px;background:#ebe3d3;border:1px solid #d6c6a5;border-radius:10px}
 .page .panorama h3{margin:0 0 7px}
 .page .quote{font:italic 22px/1.35 'Cormorant Garamond',Georgia,serif;color:var(--wine);padding:14px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:12px 0}
+
+.page .audio-panel{margin-top:12px;padding:12px 14px;background:#e6dfce;border:1px solid #cbb98e;border-radius:10px;max-width:760px}
+.audio-panel .audio-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#917344;font-weight:700}
+.audio-panel strong{display:block;margin:3px 0 7px;font:600 20px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--forest2)}
+.audio-panel .audio-note{font-size:10px;color:#75695c;margin-top:5px}
+.audio-panel audio{display:block;width:100%;height:38px;margin-top:4px}
+
 .page .story-photo{display:flex;align-items:center;gap:14px;max-width:530px;margin:8px 0 0;padding:9px 12px;background:#eee6d8;border:1px solid #d8c8a9;border-radius:10px}
 .page .story-photo img{width:112px;height:112px;flex:0 0 112px;object-fit:cover;border-radius:8px}
 .page .story-photo figcaption{font-size:11px;line-height:1.5;color:#65584a}
@@ -246,6 +253,16 @@ function addScreen(title,kicker,nodes=[],kind=''){
  nodes.filter(Boolean).forEach(node=>page.appendChild(node.cloneNode(true)));
  screens.push(page);return page;
 }
+function makeAudioPanel(title,filename,duration){
+ const panel=document.createElement('div');panel.className='audio-panel';
+ const label=document.createElement('div');label.className='audio-label';label.textContent='АУДИОЗАПИСЬ · '+duration;
+ const heading=document.createElement('strong');heading.textContent=title;
+ const player=document.createElement('audio');player.controls=true;player.preload='metadata';
+ const source=document.createElement('source');source.src='audio/'+filename;source.type='audio/mp4';
+ player.appendChild(source);
+ const note=document.createElement('div');note.className='audio-note';note.textContent='Оригинальная запись из личного архива';
+ panel.append(label,heading,player,note);return panel;
+}
 function directChildren(section,selector){return [...section.children].filter(el=>el.matches(selector));}
 function plainQuestion(section,title,kicker,nodes){
  return addScreen(title,kicker,nodes);
@@ -264,7 +281,7 @@ addScreen('Как читать эту книгу','ПЕРЕД НАЧАЛОМ',[.
 const overview=byTitle('Общая картина');
 const overviewP=[...overview.querySelectorAll(':scope > p')];
 const overviewQuestions=['Что сейчас происходит?','Как изменится эмоциональное состояние?','Какие возможности и неожиданные повороты могут открыться?','Какая главная тенденция периода?'];
-overviewQuestions.forEach((title,i)=>addScreen(title,'ОБЩАЯ КАРТИНА · ВОПРОС '+(i+1)+' ИЗ 4',[overviewP[i]]));
+overviewQuestions.forEach((title,i)=>addScreen(title,'ОБЩАЯ КАРТИНА · ВОПРОС '+(i+1)+' ИЗ 4',[overviewP[i],...(i===0?[makeAudioPanel('Общие тенденции','01-general-trends.m4a','02:29')]:[])]));
 for(const entry of directChildren(overview,'.entry')){
  const title=entry.querySelector('h4')?.textContent.trim()||'Дополнение';
  addScreen(title,'ОБЩАЯ КАРТИНА · ИТОГ',[...entry.children].filter(el=>el.tagName!=='H4'));
@@ -272,9 +289,10 @@ for(const entry of directChildren(overview,'.entry')){
 const overviewCallout=overview.querySelector(':scope > .callout');
 if(overviewCallout)addScreen('Итог общей картины','ГЛАВА I · ВЫВОД',[overviewCallout]);
 
-function addStory(title,shortName,kicker){
+function addStory(title,shortName,kicker,audioFile,audioDuration){
  const section=byTitle(title);
  const introNodes=[...section.children].filter(el=>el.matches('.chapter-intro,.story-photo'));
+ introNodes.push(makeAudioPanel('Аудиоразбор · '+shortName,audioFile,audioDuration));
  addScreen(title,kicker,introNodes);
  const entries=directChildren(section,'.entry');
  entries.forEach((entry,i)=>{
@@ -284,13 +302,13 @@ function addStory(title,shortName,kicker){
  const result=section.querySelector(':scope > .callout');
  if(result)addScreen('Вывод по истории с '+shortName,shortName.toUpperCase()+' · ИТОГ',[result]);
 }
-addStory('Коля · индивидуальная история','Коля','ГЛАВА II · ИСТОРИЯ ПЕРВАЯ');
-addStory('Вова · индивидуальная история','Вова','ГЛАВА III · ИСТОРИЯ ВТОРАЯ');
-addStory('Слава · индивидуальная история','Слава','ГЛАВА IV · ИСТОРИЯ ТРЕТЬЯ');
+addStory('Коля · индивидуальная история','Коля','ГЛАВА II · ИСТОРИЯ ПЕРВАЯ','02-kolya.m4a','04:12');
+addStory('Вова · индивидуальная история','Вова','ГЛАВА III · ИСТОРИЯ ВТОРАЯ','03-vova.m4a','03:49');
+addStory('Слава · индивидуальная история','Слава','ГЛАВА IV · ИСТОРИЯ ТРЕТЬЯ','04-slava.m4a','03:18');
 
 const self=byTitle('Ты сама'),selfP=[...self.querySelectorAll(':scope > p')],selfPanorama=self.querySelector(':scope > .panorama');
 const selfTitles=['Чего тебе не хватает?','Какие отношения ты хочешь без страха одиночества?','Где надежда смешивается с реальностью?','Что удерживает в незавершённых историях?','Как отличить настоящую близость от эмоциональной борьбы?','Какой сценарий наиболее благоприятен?','Что пора отпустить?','Главный совет'];
-const selfNodes=[[selfP[0]],[selfP[1]],[selfP[2]],[selfP[3]],[selfPanorama,selfP[4]],[selfP[5]],[selfP[6]],[selfP[7]]];
+const selfNodes=[[selfP[0],makeAudioPanel('Аудиоразбор · Алла','05-alla.m4a','02:22')],[selfP[1]],[selfP[2]],[selfP[3]],[selfPanorama,selfP[4]],[selfP[5]],[selfP[6]],[selfP[7]]];
 selfTitles.forEach((title,i)=>addScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8',selfNodes[i]));
 
 const fourth=byTitle('Четвёртая дорога');
@@ -301,7 +319,7 @@ if(acquired){
  const txt=acquired.textContent,marker='Отпустить придётся',idx=txt.indexOf(marker);
  if(idx>0){const first=document.createElement('p');first.textContent=txt.slice(0,idx).trim();released=document.createElement('p');released.textContent=txt.slice(idx).trim();acquired=first;}
 }
-const fourthNodes=[[fourthP[0]],[fourthP[1],fourthP[2]],[fourthP[3]],[acquired],[released],[fourthP[5]]];
+const fourthNodes=[[fourthP[0],makeAudioPanel('Четвёртая дорога · никого не выбирать','06-fourth-road.m4a','01:55')],[fourthP[1],fourthP[2]],[fourthP[3]],[acquired],[released],[fourthP[5]]];
 fourthTitles.forEach((title,i)=>addScreen(title,'ЧЕТВЁРТАЯ ДОРОГА · ВОПРОС '+(i+1)+' ИЗ 6',fourthNodes[i]));
 
 function splitByH3(section,prefix,chunkSize=3){
@@ -326,13 +344,15 @@ function splitByH3(section,prefix,chunkSize=3){
  const used=new Set(heads);
 }
 splitByH3(byTitle('Три дороги · сравнение'),'СРАВНИТЕЛЬНАЯ МАТРИЦА',2);
+addScreen('Сводный аудиоразбор','СРАВНИТЕЛЬНАЯ МАТРИЦА · АУДИО',[makeAudioPanel('Сводная запись','07-comparative-summary.m4a','01:33')]);
 splitByH3(byTitle('Если продолжить истории'),'ЕСЛИ ПРОДОЛЖИТЬ ИСТОРИИ',2);
 splitByH3(byTitle('Главная развилка'),'ГЛАВНАЯ РАЗВИЛКА',2);
+addScreen('Аудиоразбор главной развилки','ГЛАВНАЯ РАЗВИЛКА · АУДИО',[makeAudioPanel('Развилка · осознанный выбор','08-main-fork.m4a','01:34')]);
 
 // The panoramic chapter is split into short reading screens, with no card names.
 const panorama=byTitle('Панорамный разбор без карт');
 const panoramaIntro=panorama.querySelector(':scope > .chapter-intro');
-if(panoramaIntro)addScreen('Три истории через призму всего расклада','БОЛЬШАЯ ПАНОРАМА · ВСТУПЛЕНИЕ',[panoramaIntro]);
+if(panoramaIntro)addScreen('Три истории через призму всего расклада','БОЛЬШАЯ ПАНОРАМА · ВСТУПЛЕНИЕ',[panoramaIntro,makeAudioPanel('Большая панорама','09-panorama.m4a','09:25')]);
 const panoramaHeads=[...panorama.querySelectorAll(':scope > h3')];
 panoramaHeads.forEach((head,idx)=>{
  const paragraphs=[];let next=head.nextElementSibling;
@@ -347,7 +367,8 @@ if(panoramaQuote)addScreen('Тебе не нужно выбирать между
 splitByH3(byTitle('Практические ориентиры'),'ПРАКТИЧЕСКИЕ ОРИЕНТИРЫ',2);
 
 const ending=byTitle('Заключение');
-addScreen('Твой выбор — это возвращение к себе','ЭПИЛОГ',[...ending.children].filter(el=>el.tagName!=='H2'&&!el.classList.contains('eyebrow')&&!el.classList.contains('pager')));
+const finaleScreen=addScreen('Твой выбор — это возвращение к себе','ЭПИЛОГ',[...ending.children].filter(el=>el.tagName!=='H2'&&!el.classList.contains('eyebrow')&&!el.classList.contains('pager')));
+finaleScreen.appendChild(makeAudioPanel('Финальная аудиозапись','10-finale.m4a','01:09'));
 
 // Replace the old long chapters completely: one screen exists in the reader at a time.
 book.replaceChildren(...screens);
