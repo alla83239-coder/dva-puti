@@ -227,139 +227,127 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 </div>
 </div>
 <script>
-// Build a true screen-by-screen book from the detailed reading blocks.
-const book=document.getElementById('book');
-const nav=document.getElementById('nav');
-const bar=document.getElementById('progress');
-const prevButton=document.getElementById('prev-screen');
-const nextButton=document.getElementById('next-screen');
-const screenNumber=document.getElementById('screen-number');
-const screenTitle=document.getElementById('screen-title');
+const book=document.getElementById('book'),nav=document.getElementById('nav'),bar=document.getElementById('progress');
+const prevButton=document.getElementById('prev-screen'),nextButton=document.getElementById('next-screen');
+const screenNumber=document.getElementById('screen-number'),screenTitle=document.getElementById('screen-title');
 
-function makeScreen(title,kicker,nodes,extraClass='question-page'){
-  const screen=document.createElement('section');
-  screen.className='page '+extraClass;
-  screen.dataset.title=title;
-  const eyebrow=document.createElement('div');
-  eyebrow.className='eyebrow';
-  eyebrow.textContent=kicker;
-  const heading=document.createElement('h2');
-  heading.textContent=title;
-  screen.append(eyebrow,heading);
-  nodes.forEach(node=>screen.appendChild(node));
-  return screen;
+function makeScreen(title,kicker,nodes){
+  const screen=document.createElement('section');screen.className='page question-page';screen.dataset.title=title;
+  const eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent=kicker;
+  const heading=document.createElement('h2');heading.textContent=title;
+  screen.append(eyebrow,heading);nodes.filter(Boolean).forEach(node=>screen.appendChild(node));return screen;
 }
-function addAfter(anchor,screen){
-  anchor.insertAdjacentElement('afterend',screen);
-  return screen;
-}
-
-// Each individual position in the three personal stories becomes its own page.
-const originalPages=[...book.querySelectorAll(':scope > .page')];
-for(const section of originalPages){
-  const entries=[...section.querySelectorAll(':scope > .entry')];
-  if(entries.length){
-    const owner=section.dataset.title||'Раздел';
-    const shortOwner=owner.split(' · ')[0];
-    const label=shortOwner==='Общая картина'?'Общая картина':('История с '+shortOwner);
-    let anchor=section;
-    entries.forEach((entry,index)=>{
-      const h4=entry.querySelector('h4');
-      const title=h4?h4.textContent.trim():'Вопрос '+(index+1);
-      if(h4)h4.remove();
-      entry.classList.add('question-content');
-      const screen=makeScreen(title,label+' · вопрос '+(index+1)+' из '+entries.length,[entry]);
-      screen.dataset.title=label+' · '+title;
-      anchor=addAfter(anchor,screen);
-    });
-    const conclusion=section.querySelector(':scope > .callout');
-    if(conclusion){
-      const screen=makeScreen(shortOwner==='Общая картина'?'Итог общей картины':'Итог истории с '+shortOwner,
-        'ВЫВОД · '+label.toUpperCase(),[conclusion]);
-      screen.dataset.title='Вывод · '+shortOwner;
-      addAfter(anchor,screen);
-      anchor=screen;
-    }
-  }
-}
-
-// The comparative matrix, the main decision and the synthesis are also divided by question/topic.
-const splitTitles=['Три дороги · сравнение','Если продолжить истории','Главная развилка','Панорамный разбор без карт','Практические ориентиры'];
-for(const section of originalPages){
-  if(!splitTitles.includes(section.dataset.title))continue;
-  const headings=[...section.querySelectorAll(':scope > h3')];
-  let anchor=section;
-  headings.forEach((heading,index)=>{
-    const nodes=[];
-    let next=heading.nextElementSibling;
-    while(next && next.tagName!=='H3' && !next.classList.contains('callout') && !next.classList.contains('pager')){
-      const current=next;
-      next=next.nextElementSibling;
-      nodes.push(current);
-    }
-    const title=heading.textContent.trim();
-    heading.remove();
-    const label=section.dataset.title;
-    const screen=makeScreen(title,'РАЗДЕЛ · '+label.toUpperCase()+' · '+(index+1)+' ИЗ '+headings.length,nodes);
-    screen.dataset.title=title;
+function addAfter(anchor,screen){anchor.insertAdjacentElement('afterend',screen);return screen;}
+function splitParagraphs(section,titles,kicker,groups){
+  const ps=[...section.querySelectorAll(':scope > p')];let anchor=section;
+  titles.forEach((title,i)=>{
+    const ids=groups[i]||[i],nodes=ids.map(n=>ps[n]).filter(Boolean);
+    if(!nodes.length)return;
+    const screen=makeScreen(title,kicker+' · '+(i+1)+' ИЗ '+titles.length,nodes);
     anchor=addAfter(anchor,screen);
   });
 }
-
-// Old chapter-specific page numbers are replaced by one consistent reader control.
+const originals=[...book.querySelectorAll(':scope > .page')];
+for(const section of originals){
+  const owner=section.dataset.title||'Раздел';let anchor=section;
+  if(owner==='Общая картина'){
+    splitParagraphs(section,[
+      'Что сейчас происходит?','Как изменится эмоциональное состояние?',
+      'Какие возможности и неожиданные повороты могут открыться?','Какая главная тенденция периода?'
+    ],'ОБЩАЯ КАРТИНА · ВОПРОС');
+  }
+  if(owner==='Ты сама'){
+    const ps=[...section.querySelectorAll(':scope > p')],panorama=section.querySelector(':scope > .panorama');
+    const titles=[
+      'Чего тебе не хватает?','Какие отношения ты хочешь без страха одиночества?',
+      'Где надежда смешивается с реальностью?','Что удерживает в незавершённых историях?',
+      'Как отличить настоящую близость от эмоциональной борьбы?',
+      'Какой сценарий наиболее благоприятен?','Что пора отпустить?','Главный совет'
+    ];
+    const groups=[[ps[0]],[ps[1]],[ps[2]],[ps[3]],[...(panorama?[panorama]:[]),ps[4]],[ps[5]],[ps[6]],[ps[7]]];
+    titles.forEach((title,i)=>{
+      const screen=makeScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8,groups[i].filter(Boolean));
+      screen.dataset.title='Ты сама · '+title;anchor=addAfter(anchor,screen);
+    });
+  }
+  if(owner==='Четвёртая дорога'){
+    const ps=[...section.querySelectorAll(':scope > p')];
+    const titles=[
+      'Что произойдёт, если перестать вкладываться во все три истории?',
+      'Что изменится в жизни?','Появится ли возможность новых отношений?',
+      'Что ты приобретёшь?','Что придётся отпустить?','Какой будет личная жизнь к марту?'
+    ];
+    let acquired=null,released=null;
+    if(ps[4]){
+      const full=ps[4].textContent.trim(),marker='Отпустить придётся',cut=full.indexOf(marker);
+      if(cut>0){acquired=document.createElement('p');acquired.textContent=full.slice(0,cut).trim();released=document.createElement('p');released.textContent=full.slice(cut).trim();ps[4].remove();}
+    }
+    const groups=[[ps[0]],[ps[1],ps[2]],[ps[3]],[acquired||ps[4]],[released],[ps[5]]];
+    titles.forEach((title,i)=>{
+      const screen=makeScreen(title,'ЧЕТВЁРТАЯ ДОРОГА · ВОПРОС '+(i+1)+' ИЗ 6',groups[i].filter(Boolean));
+      anchor=addAfter(anchor,screen);
+    });
+  }
+  const entries=[...section.querySelectorAll(':scope > .entry')];
+  if(entries.length){
+    const who=owner.split(' · ')[0],label=who==='Общая картина'?'ОБЩАЯ КАРТИНА':'ИСТОРИЯ С '+who.toUpperCase();
+    entries.forEach((entry,i)=>{
+      const h4=entry.querySelector('h4'),title=h4?h4.textContent.trim():'Вопрос '+(i+1);
+      if(h4)h4.remove();entry.classList.add('question-content');
+      const screen=makeScreen(title,label+' · ВОПРОС '+(i+1)+' ИЗ '+entries.length,[entry]);
+      screen.dataset.title=who+' · '+title;anchor=addAfter(anchor,screen);
+    });
+    const conclusion=section.querySelector(':scope > .callout');
+    if(conclusion){
+      const title=who==='Общая картина'?'Итог общей картины':'Итог истории с '+who;
+      const screen=makeScreen(title,'ВЫВОД · '+label,[conclusion]);screen.dataset.title=title;anchor=addAfter(anchor,screen);
+    }
+  }
+}
+const splitTitles=['Три дороги · сравнение','Если продолжить истории','Главная развилка','Панорамный разбор без карт','Практические ориентиры'];
+for(const section of originals){
+  if(!splitTitles.includes(section.dataset.title))continue;
+  const heads=[...section.querySelectorAll(':scope > h3')];let anchor=section;
+  heads.forEach((head,i)=>{
+    const nodes=[];let next=head.nextElementSibling;
+    while(next&&next.tagName!=='H3'&&!next.classList.contains('callout')&&!next.classList.contains('pager')){
+      const node=next;next=next.nextElementSibling;nodes.push(node);
+    }
+    const title=head.textContent.trim();head.remove();
+    const screen=makeScreen(title,'ТЕМА · '+section.dataset.title.toUpperCase()+' · '+(i+1)+' ИЗ '+heads.length,nodes);
+    screen.dataset.title=title;anchor=addAfter(anchor,screen);
+  });
+}
 document.querySelectorAll('.pager').forEach(p=>{if(!p.closest('.cover'))p.remove();});
-
-let pages=[...book.querySelectorAll(':scope > .page')];
-let current=0;
-let transitionTimer=null;
+const pages=[...book.querySelectorAll(':scope > .page')];let current=0,transitionTimer=null;
 const navButtons=[];
-pages.forEach((page,index)=>{
-  const button=document.createElement('button');
-  button.type='button';
-  button.textContent=String(index+1).padStart(2,'0')+' · '+(page.dataset.title||'Экран');
-  button.title=page.dataset.title||'Экран';
-  button.addEventListener('click',()=>go(index));
-  nav.appendChild(button);
-  navButtons.push(button);
+pages.forEach((page,i)=>{
+  const button=document.createElement('button');button.type='button';
+  button.textContent=String(i+1).padStart(2,'0')+' · '+(page.dataset.title||'Экран');
+  button.title=page.dataset.title||'Экран';button.addEventListener('click',()=>go(i));
+  nav.appendChild(button);navButtons.push(button);
 });
-
 function updateReader(){
-  const page=pages[current];
-  bar.style.width=((current+1)/pages.length*100)+'%';
-  screenNumber.textContent='Экран '+String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
-  screenTitle.textContent=page.dataset.title||'Книга';
-  prevButton.disabled=current===0;
+  const page=pages[current];bar.style.width=((current+1)/pages.length*100)+'%';
+  screenNumber.textContent='ЭКРАН '+String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+  screenTitle.textContent=page.dataset.title||'Книга';prevButton.disabled=current===0;
   nextButton.textContent=current===pages.length-1?'К обложке ↺':'Далее →';
   nextButton.setAttribute('aria-label',current===pages.length-1?'Вернуться к обложке':'Следующий экран');
-  navButtons.forEach((button,index)=>{
-    const active=index===current;
-    button.classList.toggle('active',active);
-    if(active)button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  });
-  const activeNav=navButtons[current];
-  if(activeNav)activeNav.scrollIntoView({block:'nearest',behavior:'smooth'});
+  navButtons.forEach((b,i)=>{const active=i===current;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  navButtons[current]?.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-
 function go(index){
-  const target=Math.max(0,Math.min(pages.length-1,index));
-  if(target===current){updateReader();return;}
+  const target=Math.max(0,Math.min(pages.length-1,index));if(target===current){updateReader();return;}
   clearTimeout(transitionTimer);
-  pages.forEach(page=>page.classList.remove('is-leaving','is-leaving-next','is-leaving-prev','is-entering-prev'));
-  const previous=pages[current];
-  const next=pages[target];
-  const direction=target>current?'next':'prev';
-  previous.classList.add('is-leaving','is-leaving-'+direction);
-  previous.classList.remove('active');
-  next.classList.add('active');
-  if(direction==='prev')next.classList.add('is-entering-prev');
-  current=target;
-  updateReader();
-  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  transitionTimer=setTimeout(()=>{
-    previous.classList.remove('is-leaving','is-leaving-next','is-leaving-prev');
-    next.classList.remove('is-entering-prev');
-  },480);
+  pages.forEach(p=>p.classList.remove('is-leaving','is-leaving-next','is-leaving-prev','is-entering-prev'));
+  const previous=pages[current],next=pages[target],reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const direction=target>current?'next':'prev';previous.classList.remove('active');next.classList.add('active');
+  if(!reduced){
+    previous.classList.add('is-leaving','is-leaving-'+direction);
+    if(direction==='prev')next.classList.add('is-entering-prev');
+    transitionTimer=setTimeout(()=>{previous.classList.remove('is-leaving','is-leaving-next','is-leaving-prev');next.classList.remove('is-entering-prev');},480);
+  }
+  current=target;updateReader();window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
 }
 prevButton.addEventListener('click',()=>go(current-1));
 nextButton.addEventListener('click',()=>go(current===pages.length-1?0:current+1));
@@ -368,23 +356,14 @@ document.addEventListener('keydown',event=>{
   if(['input','textarea','select'].includes(tag)||event.altKey||event.ctrlKey||event.metaKey)return;
   if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();go(current+1);}
   if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();go(current-1);}
-  if(event.key==='Home'){event.preventDefault();go(0);}
-  if(event.key==='End'){event.preventDefault();go(pages.length-1);}
+  if(event.key==='Home'){event.preventDefault();go(0);}if(event.key==='End'){event.preventDefault();go(pages.length-1);}
 });
-
-// Swipe left/right on touch screens to turn pages.
 let touchStartX=0,touchStartY=0;
-book.addEventListener('touchstart',event=>{
-  const touch=event.changedTouches[0];
-  touchStartX=touch.clientX;touchStartY=touch.clientY;
-},{passive:true});
+book.addEventListener('touchstart',event=>{const t=event.changedTouches[0];touchStartX=t.clientX;touchStartY=t.clientY;},{passive:true});
 book.addEventListener('touchend',event=>{
   if(event.target.closest('button,a,input,textarea,select'))return;
-  const touch=event.changedTouches[0];
-  const dx=touch.clientX-touchStartX;
-  const dy=touch.clientY-touchStartY;
+  const t=event.changedTouches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;
   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)go(current+(dx<0?1:-1));
 },{passive:true});
-
 go(0);
 </script></body></html>
