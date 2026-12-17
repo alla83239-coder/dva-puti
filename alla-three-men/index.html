@@ -14,7 +14,30 @@ aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;paddi
 .brand{font:600 26px 'Cormorant Garamond',serif;color:var(--gold2)}.side-sub{font-size:10px;color:#d9cdb9;letter-spacing:.13em;text-transform:uppercase;margin:2px 0 18px}
 nav{display:grid;gap:6px}nav button{background:transparent;color:#e8dece;border:1px solid transparent;text-align:left;padding:10px 11px;border-radius:9px;font:500 11px Montserrat;cursor:pointer;line-height:1.5}nav button:hover{background:#ffffff10}nav button.active{background:linear-gradient(110deg,#71394b,#462332);border-color:#c5a45e88;color:#fff4df}
 .side-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.side-actions button,.pager button{border:1px solid var(--gold);background:#d7c08f;color:#2d261e;border-radius:8px;padding:9px 11px;font:600 10px Montserrat;cursor:pointer}
-main{min-width:0}.page{display:none;min-height:78vh;padding:clamp(24px,4vw,54px);background:var(--paper);border:1px solid #c5a45e;box-shadow:0 20px 55px #0005;border-radius:18px;position:relative;overflow:hidden}.page.active{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+main{min-width:0}
+.page{display:none;min-height:78vh;padding:clamp(24px,4vw,54px);background:var(--paper);border:1px solid #c5a45e;box-shadow:0 20px 55px #0005;border-radius:18px;position:relative;overflow:hidden;backface-visibility:hidden;transform-origin:left center}
+.page.active{display:block;animation:page-in-next .46s cubic-bezier(.2,.72,.24,1) both}
+.page.is-leaving{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.page.is-leaving-next{animation:page-out-next .42s cubic-bezier(.55,.05,.8,.25) both}
+.page.is-leaving-prev{animation:page-out-prev .42s cubic-bezier(.55,.05,.8,.25) both}
+.page.is-entering-prev{animation:page-in-prev .46s cubic-bezier(.2,.72,.24,1) both}
+@keyframes page-in-next{from{opacity:.25;transform:perspective(1500px) translateX(30px) rotateY(-5deg);filter:blur(1px)}to{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0);filter:blur(0)}}
+@keyframes page-out-next{from{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0)}to{opacity:.12;transform:perspective(1500px) translateX(-25px) rotateY(4deg)}}
+@keyframes page-in-prev{from{opacity:.25;transform:perspective(1500px) translateX(-30px) rotateY(5deg);filter:blur(1px)}to{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0);filter:blur(0)}}
+@keyframes page-out-prev{from{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0)}to{opacity:.12;transform:perspective(1500px) translateX(25px) rotateY(-4deg)}}
+.question-page{background:linear-gradient(145deg,#f7f0e2,#efe4d0)}
+.question-page .eyebrow{margin-bottom:12px}
+.question-content{margin-top:22px}
+.reader-controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(650px,calc(100vw - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #c5a45e99;border-radius:16px;background:rgba(20,42,32,.97);box-shadow:0 12px 36px #0005;color:#f8eedc;backdrop-filter:blur(12px)}
+.reader-controls button{border:1px solid #c5a45e;background:#d7c08f;color:#2d261e;border-radius:10px;padding:10px 13px;font:600 11px Montserrat;cursor:pointer;white-space:nowrap}
+.reader-controls button:disabled{opacity:.35;cursor:not-allowed}
+.reader-status{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.35;text-align:center}
+.reader-status strong{font-size:11px;letter-spacing:.08em;color:#e8d39b}
+.reader-status span{max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#e8dece}
+#book{position:relative;perspective:1500px}
+nav{display:grid;gap:5px;max-height:calc(100vh - 190px);overflow:auto;padding-right:3px;scrollbar-width:thin}
+nav button{font-size:10px;padding:8px 9px}
+
 .cover{min-height:78vh;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle at 50% 25%,#fff9e9,#e7d8bd 75%)}.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#896a40;font-weight:700}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}h1{font-size:clamp(42px,6vw,76px);line-height:.98;color:var(--wine);max-width:850px;margin:20px auto}h2{font-size:clamp(30px,4vw,43px);line-height:1.12;color:var(--wine);margin:0 0 14px}h3{font-size:25px;color:var(--forest2);margin:30px 0 8px}h4{font-size:13px;color:#8a603c;margin:22px 0 6px}
 .subtitle{font:italic 24px 'Cormorant Garamond',serif;color:var(--forest2)}.lead{max-width:780px;color:#625447}.cover .lead{font-size:14px}.ornament{color:var(--gold);font-size:32px;margin:18px}.meta{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#89745b}
@@ -33,14 +56,15 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 
 .pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid #cbb98e}.pager span{font-size:10px;color:var(--muted)}
 .footer{font-size:10px;color:#827464;margin-top:26px;text-align:center}
-@media(max-width:850px){.shell{display:block;padding:9px}aside{position:relative;top:0;max-height:none;margin-bottom:10px}nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px;overflow:auto}.page{min-height:75vh;padding:24px 18px}.cover{padding:30px 20px}h1{font-size:44px}}
-@media print{body{background:#fff}.shell{display:block;padding:0}aside,.progress,.pager{display:none!important}.page{display:block!important;min-height:0;border:0;box-shadow:none;border-radius:0;break-after:page;padding:20mm}.cover{min-height:90vh}.entry,.callout,.panorama{break-inside:avoid}}
+@media(max-width:850px){.shell{display:block;padding:9px}aside{position:relative;top:0;max-height:280px;margin-bottom:10px}nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px;overflow:auto}.page{min-height:75vh;padding:24px 18px}.cover{padding:30px 20px}h1{font-size:44px}.reader-controls{bottom:8px;gap:7px;padding:8px}.reader-controls button{padding:10px 9px;font-size:10px}.reader-status span{max-width:125px}}
+@media (prefers-reduced-motion:reduce){.page.active,.page.is-leaving-next,.page.is-leaving-prev,.page.is-entering-prev{animation:none!important;filter:none!important;transform:none!important;transition:none!important}}
+@media print{body{background:#fff}.shell{display:block;padding:0}aside,.progress,.pager,.reader-controls{display:none!important}.page,.page.is-leaving{display:block!important;position:relative!important;inset:auto!important;min-height:0;border:0;box-shadow:none;border-radius:0;break-after:page;padding:20mm;animation:none!important;transform:none!important;filter:none!important;opacity:1!important}.cover{min-height:90vh}.entry,.callout,.panorama{break-inside:avoid}}
 </style></head>
 <body>
 <div class="progress"><span id="progress"></span></div>
 <div class="shell">
 <aside><div class="brand">Между строк</div><div class="side-sub">Личная книга · декабрь 2026 — март 2027</div><nav id="nav"></nav>
-<div class="side-actions"><button onclick="window.print()">Печать / PDF</button><button onclick="window.open('https://github.com/alla83239-coder/dva-puti/blob/main/alla-three-men/audio-script.md','_blank','noopener')">Аудиосценарий</button></div></aside>
+<div class="side-actions"><button onclick="window.print()">Печать / PDF</button><button onclick="window.open('https://github.com/alla83239-coder/dva-puti/blob/main/alla-three-men/audio-script.md','_blank','noopener')">Текст аудиоразбора</button></div></aside>
 <main id="book">
 <section class="page cover active" data-title="Обложка"><div class="eyebrow">Личная история · три дороги</div><div class="ornament">✧ ✦ ✧</div><h1>Три мужчины.<br>Три истории.<br>Мой выбор</h1><div class="subtitle">Путь к взаимности начинается с возвращения к себе</div><p class="lead">Большой панорамный разбор личной жизни на период с середины декабря 2026 года по март 2027 года. Три разные истории, одна главная развилка и возможность четвёртого пути.</p><div class="ornament">❧</div><div class="meta">Между строк · личная книга</div><div class="pager"><span>01 · Начало</span><button onclick="go(1)">Открыть книгу →</button></div></section>
 
@@ -195,10 +219,172 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 <div class="quote">Твоя задача — не закрыть сердце. Твоя задача — больше не оставлять его там, где нет взаимности.</div>
 <div class="meta">Между строк · личная книга · декабрь 2026 — март 2027</div>
 <div class="pager"><button onclick="go(12)">← Назад</button><span>14 · Конец</span><button onclick="go(0)">К обложке ↑</button></div></section>
-</main></div>
+</main>
+<div class="reader-controls" aria-label="Переходы между экранами книги">
+  <button id="prev-screen" type="button" aria-label="Предыдущий экран">← Назад</button>
+  <div class="reader-status" aria-live="polite"><strong id="screen-number">Экран 01</strong><span id="screen-title">Обложка</span></div>
+  <button id="next-screen" type="button" aria-label="Следующий экран">Далее →</button>
+</div>
+</div>
 <script>
-const pages=[...document.querySelectorAll('.page')],nav=document.getElementById('nav'),bar=document.getElementById('progress');let current=0;
-pages.forEach((p,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' · '+p.dataset.title;b.addEventListener('click',()=>go(i));nav.appendChild(b)});
-function go(i){current=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,n)=>p.classList.toggle('active',n===current));[...nav.children].forEach((b,n)=>b.classList.toggle('active',n===current));bar.style.width=((current+1)/pages.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1)});go(0);
+// Build a true screen-by-screen book from the detailed reading blocks.
+const book=document.getElementById('book');
+const nav=document.getElementById('nav');
+const bar=document.getElementById('progress');
+const prevButton=document.getElementById('prev-screen');
+const nextButton=document.getElementById('next-screen');
+const screenNumber=document.getElementById('screen-number');
+const screenTitle=document.getElementById('screen-title');
+
+function makeScreen(title,kicker,nodes,extraClass='question-page'){
+  const screen=document.createElement('section');
+  screen.className='page '+extraClass;
+  screen.dataset.title=title;
+  const eyebrow=document.createElement('div');
+  eyebrow.className='eyebrow';
+  eyebrow.textContent=kicker;
+  const heading=document.createElement('h2');
+  heading.textContent=title;
+  screen.append(eyebrow,heading);
+  nodes.forEach(node=>screen.appendChild(node));
+  return screen;
+}
+function addAfter(anchor,screen){
+  anchor.insertAdjacentElement('afterend',screen);
+  return screen;
+}
+
+// Each individual position in the three personal stories becomes its own page.
+const originalPages=[...book.querySelectorAll(':scope > .page')];
+for(const section of originalPages){
+  const entries=[...section.querySelectorAll(':scope > .entry')];
+  if(entries.length){
+    const owner=section.dataset.title||'Раздел';
+    const shortOwner=owner.split(' · ')[0];
+    const label=shortOwner==='Общая картина'?'Общая картина':('История с '+shortOwner);
+    let anchor=section;
+    entries.forEach((entry,index)=>{
+      const h4=entry.querySelector('h4');
+      const title=h4?h4.textContent.trim():'Вопрос '+(index+1);
+      if(h4)h4.remove();
+      entry.classList.add('question-content');
+      const screen=makeScreen(title,label+' · вопрос '+(index+1)+' из '+entries.length,[entry]);
+      screen.dataset.title=label+' · '+title;
+      anchor=addAfter(anchor,screen);
+    });
+    const conclusion=section.querySelector(':scope > .callout');
+    if(conclusion){
+      const screen=makeScreen(shortOwner==='Общая картина'?'Итог общей картины':'Итог истории с '+shortOwner,
+        'ВЫВОД · '+label.toUpperCase(),[conclusion]);
+      screen.dataset.title='Вывод · '+shortOwner;
+      addAfter(anchor,screen);
+      anchor=screen;
+    }
+  }
+}
+
+// The comparative matrix, the main decision and the synthesis are also divided by question/topic.
+const splitTitles=['Три дороги · сравнение','Если продолжить истории','Главная развилка','Панорамный разбор без карт','Практические ориентиры'];
+for(const section of originalPages){
+  if(!splitTitles.includes(section.dataset.title))continue;
+  const headings=[...section.querySelectorAll(':scope > h3')];
+  let anchor=section;
+  headings.forEach((heading,index)=>{
+    const nodes=[];
+    let next=heading.nextElementSibling;
+    while(next && next.tagName!=='H3' && !next.classList.contains('callout') && !next.classList.contains('pager')){
+      const current=next;
+      next=next.nextElementSibling;
+      nodes.push(current);
+    }
+    const title=heading.textContent.trim();
+    heading.remove();
+    const label=section.dataset.title;
+    const screen=makeScreen(title,'РАЗДЕЛ · '+label.toUpperCase()+' · '+(index+1)+' ИЗ '+headings.length,nodes);
+    screen.dataset.title=title;
+    anchor=addAfter(anchor,screen);
+  });
+}
+
+// Old chapter-specific page numbers are replaced by one consistent reader control.
+document.querySelectorAll('.pager').forEach(p=>{if(!p.closest('.cover'))p.remove();});
+
+let pages=[...book.querySelectorAll(':scope > .page')];
+let current=0;
+let transitionTimer=null;
+const navButtons=[];
+pages.forEach((page,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=String(index+1).padStart(2,'0')+' · '+(page.dataset.title||'Экран');
+  button.title=page.dataset.title||'Экран';
+  button.addEventListener('click',()=>go(index));
+  nav.appendChild(button);
+  navButtons.push(button);
+});
+
+function updateReader(){
+  const page=pages[current];
+  bar.style.width=((current+1)/pages.length*100)+'%';
+  screenNumber.textContent='Экран '+String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+  screenTitle.textContent=page.dataset.title||'Книга';
+  prevButton.disabled=current===0;
+  nextButton.textContent=current===pages.length-1?'К обложке ↺':'Далее →';
+  nextButton.setAttribute('aria-label',current===pages.length-1?'Вернуться к обложке':'Следующий экран');
+  navButtons.forEach((button,index)=>{
+    const active=index===current;
+    button.classList.toggle('active',active);
+    if(active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  const activeNav=navButtons[current];
+  if(activeNav)activeNav.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function go(index){
+  const target=Math.max(0,Math.min(pages.length-1,index));
+  if(target===current){updateReader();return;}
+  clearTimeout(transitionTimer);
+  pages.forEach(page=>page.classList.remove('is-leaving','is-leaving-next','is-leaving-prev','is-entering-prev'));
+  const previous=pages[current];
+  const next=pages[target];
+  const direction=target>current?'next':'prev';
+  previous.classList.add('is-leaving','is-leaving-'+direction);
+  previous.classList.remove('active');
+  next.classList.add('active');
+  if(direction==='prev')next.classList.add('is-entering-prev');
+  current=target;
+  updateReader();
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  transitionTimer=setTimeout(()=>{
+    previous.classList.remove('is-leaving','is-leaving-next','is-leaving-prev');
+    next.classList.remove('is-entering-prev');
+  },480);
+}
+prevButton.addEventListener('click',()=>go(current-1));
+nextButton.addEventListener('click',()=>go(current===pages.length-1?0:current+1));
+document.addEventListener('keydown',event=>{
+  const tag=event.target?.tagName?.toLowerCase();
+  if(['input','textarea','select'].includes(tag)||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();go(current+1);}
+  if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();go(current-1);}
+  if(event.key==='Home'){event.preventDefault();go(0);}
+  if(event.key==='End'){event.preventDefault();go(pages.length-1);}
+});
+
+// Swipe left/right on touch screens to turn pages.
+let touchStartX=0,touchStartY=0;
+book.addEventListener('touchstart',event=>{
+  const touch=event.changedTouches[0];
+  touchStartX=touch.clientX;touchStartY=touch.clientY;
+},{passive:true});
+book.addEventListener('touchend',event=>{
+  if(event.target.closest('button,a,input,textarea,select'))return;
+  const touch=event.changedTouches[0];
+  const dx=touch.clientX-touchStartX;
+  const dy=touch.clientY-touchStartY;
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)go(current+(dx<0?1:-1));
+},{passive:true});
+
+go(0);
 </script></body></html>
