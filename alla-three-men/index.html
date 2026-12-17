@@ -331,6 +331,8 @@ splitByH3(byTitle('Главная развилка'),'ГЛАВНАЯ РАЗВИ�
 
 // The panoramic chapter is split into short reading screens, with no card names.
 const panorama=byTitle('Панорамный разбор без карт');
+const panoramaIntro=panorama.querySelector(':scope > .chapter-intro');
+if(panoramaIntro)addScreen('Три истории через призму всего расклада','БОЛЬШАЯ ПАНОРАМА · ВСТУПЛЕНИЕ',[panoramaIntro]);
 const panoramaHeads=[...panorama.querySelectorAll(':scope > h3')];
 panoramaHeads.forEach((head,idx)=>{
  const paragraphs=[];let next=head.nextElementSibling;
