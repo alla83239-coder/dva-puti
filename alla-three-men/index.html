@@ -258,7 +258,7 @@ function makeAudioPanel(title,filename,duration){
  const label=document.createElement('div');label.className='audio-label';label.textContent='АУДИОЗАПИСЬ · '+duration;
  const heading=document.createElement('strong');heading.textContent=title;
  const player=document.createElement('audio');player.controls=true;player.preload='metadata';
- const source=document.createElement('source');source.src='audio/'+filename;source.type='audio/mp4';
+ const source=document.createElement('source');source.src='https://raw.githubusercontent.com/alla83239-coder/dva-puti/main/alla-three-men/audio/'+filename;source.type='audio/mp4';
  player.appendChild(source);
  const note=document.createElement('div');note.className='audio-note';note.textContent='Оригинальная запись из личного архива';
  panel.append(label,heading,player,note);return panel;
