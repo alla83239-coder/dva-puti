@@ -1,70 +1,76 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c22">
-<title>Три мужчины. Три истории. Мой выбор — личная книга</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193426">
+<title>Три мужчины. Три истории. Мой выбор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--forest:#142a20;--forest2:#203b2c;--wine:#512536;--wine2:#71394b;--gold:#c5a45e;--gold2:#e8d39b;--paper:#f2eadb;--cream:#fffaf0;--ink:#332a25;--muted:#75675a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#344d3b,#14261e 70%);color:var(--ink);font:15px/1.82 Montserrat,Arial,sans-serif}
-.progress{position:fixed;top:0;left:0;right:0;height:4px;background:#ffffff20;z-index:50}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.shell{max-width:1450px;margin:auto;padding:20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
-aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:20px 16px;background:linear-gradient(160deg,#203d2c,#17291f);border:1px solid #c5a45e77;box-shadow:0 18px 45px #0005;color:#f8eedc;border-radius:18px}
-.brand{font:600 26px 'Cormorant Garamond',serif;color:var(--gold2)}.side-sub{font-size:10px;color:#d9cdb9;letter-spacing:.13em;text-transform:uppercase;margin:2px 0 18px}
-nav{display:grid;gap:6px}nav button{background:transparent;color:#e8dece;border:1px solid transparent;text-align:left;padding:10px 11px;border-radius:9px;font:500 11px Montserrat;cursor:pointer;line-height:1.5}nav button:hover{background:#ffffff10}nav button.active{background:linear-gradient(110deg,#71394b,#462332);border-color:#c5a45e88;color:#fff4df}
-.side-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.side-actions button,.pager button{border:1px solid var(--gold);background:#d7c08f;color:#2d261e;border-radius:8px;padding:9px 11px;font:600 10px Montserrat;cursor:pointer}
-main{min-width:0}
-.page{display:none;min-height:78vh;padding:clamp(24px,4vw,54px);background:var(--paper);border:1px solid #c5a45e;box-shadow:0 20px 55px #0005;border-radius:18px;position:relative;overflow:hidden;backface-visibility:hidden;transform-origin:left center}
-.page.active{display:block;animation:page-in-next .46s cubic-bezier(.2,.72,.24,1) both}
-.page.is-leaving{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.page.is-leaving-next{animation:page-out-next .42s cubic-bezier(.55,.05,.8,.25) both}
-.page.is-leaving-prev{animation:page-out-prev .42s cubic-bezier(.55,.05,.8,.25) both}
-.page.is-entering-prev{animation:page-in-prev .46s cubic-bezier(.2,.72,.24,1) both}
-@keyframes page-in-next{from{opacity:.25;transform:perspective(1500px) translateX(30px) rotateY(-5deg);filter:blur(1px)}to{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0);filter:blur(0)}}
-@keyframes page-out-next{from{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0)}to{opacity:.12;transform:perspective(1500px) translateX(-25px) rotateY(4deg)}}
-@keyframes page-in-prev{from{opacity:.25;transform:perspective(1500px) translateX(-30px) rotateY(5deg);filter:blur(1px)}to{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0);filter:blur(0)}}
-@keyframes page-out-prev{from{opacity:1;transform:perspective(1500px) translateX(0) rotateY(0)}to{opacity:.12;transform:perspective(1500px) translateX(25px) rotateY(-4deg)}}
-.question-page{background:linear-gradient(145deg,#f7f0e2,#efe4d0)}
-.question-page .eyebrow{margin-bottom:12px}
-.question-content{margin-top:22px}
-.reader-controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(650px,calc(100vw - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #c5a45e99;border-radius:16px;background:rgba(20,42,32,.97);box-shadow:0 12px 36px #0005;color:#f8eedc;backdrop-filter:blur(12px)}
-.reader-controls button{border:1px solid #c5a45e;background:#d7c08f;color:#2d261e;border-radius:10px;padding:10px 13px;font:600 11px Montserrat;cursor:pointer;white-space:nowrap}
+:root{--forest:#183426;--forest2:#294735;--wine:#512536;--gold:#b99450;--paper:#f3ecdf;--ink:#302a24;--muted:#75695c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e6dfd1;color:var(--ink);font:14px/1.58 Montserrat,Arial,sans-serif}
+.top-progress{position:fixed;inset:0 0 auto;height:3px;background:#d1c6b3;z-index:90}
+.top-progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .18s ease}
+.reader{max-width:1080px;margin:auto;padding:14px 18px 90px}
+.reader-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;color:#f5eddf}
+.reader-brand{font:600 23px 'Cormorant Garamond',Georgia,serif;color:#e4d1a5;white-space:nowrap}
+.reader-meta{font-size:10px;letter-spacing:.11em;text-transform:uppercase;opacity:.82;text-align:right}
+#book{position:relative;min-width:0}
+.page{display:none!important;min-height:0;margin:0;padding:26px 30px;background:var(--paper);border:1px solid #c6ad7d;border-radius:12px;box-shadow:0 12px 30px #27201624;overflow:hidden}
+.page.is-active{display:flex!important;flex-direction:column;animation:screen-enter .22s ease-out both}
+@keyframes screen-enter{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.page h1,.page h2,.page h3{font-family:'Cormorant Garamond',Georgia,serif}
+.page h1{font-size:clamp(34px,5vw,56px);line-height:1.04;color:var(--wine);margin:8px 0 12px}
+.page h2{font-size:clamp(27px,3.8vw,38px);line-height:1.1;color:var(--wine);margin:0 0 14px}
+.page h3{font-size:23px;line-height:1.15;color:var(--forest2);margin:0 0 9px}
+.page p{margin:0 0 10px;max-width:880px}
+.page p:last-child{margin-bottom:0}
+.page .eyebrow{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#947541;margin-bottom:8px}
+.page .chapter-intro{font-style:italic;color:#6d6256;padding-left:13px;border-left:2px solid var(--gold);margin-bottom:14px}
+.page .callout{margin:0;padding:13px 15px;background:#e7dfce;border-left:3px solid var(--gold);border-radius:0 9px 9px 0}
+.page .entry{margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.page .entry h4{display:none}
+.page .entry p{margin-bottom:8px}
+.page .panorama{margin:0;padding:14px 16px;background:#ebe3d3;border:1px solid #d6c6a5;border-radius:10px}
+.page .panorama h3{margin:0 0 7px}
+.page .quote{font:italic 22px/1.35 'Cormorant Garamond',Georgia,serif;color:var(--wine);padding:14px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:12px 0}
+.page .story-photo{display:flex;align-items:center;gap:14px;max-width:530px;margin:8px 0 0;padding:9px 12px;background:#eee6d8;border:1px solid #d8c8a9;border-radius:10px}
+.page .story-photo img{width:112px;height:112px;flex:0 0 112px;object-fit:cover;border-radius:8px}
+.page .story-photo figcaption{font-size:11px;line-height:1.5;color:#65584a}
+.page .story-photo strong{display:block;font:600 21px 'Cormorant Garamond',Georgia,serif;color:var(--wine)}
+.cover-page{padding:10px!important;background:#ddd2bd!important;align-items:center;justify-content:center}
+.cover-page .cover-art{display:block;width:min(100%,520px);max-height:calc(100vh - 190px);height:auto;object-fit:contain;border-radius:5px;box-shadow:0 5px 20px #21170d25}
+.intro-page{min-height:300px}
+.reader-controls{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100;width:min(620px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 10px;background:#193426;border:1px solid #b99450;border-radius:13px;box-shadow:0 7px 22px #0003;color:#f5eddf}
+.reader-controls button{border:1px solid #b99450;border-radius:8px;background:#e7d4a9;color:#2c281e;padding:9px 12px;font:600 10px Montserrat;cursor:pointer;white-space:nowrap}
 .reader-controls button:disabled{opacity:.35;cursor:not-allowed}
-.reader-status{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.35;text-align:center}
-.reader-status strong{font-size:11px;letter-spacing:.08em;color:#e8d39b}
-.reader-status span{max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#e8dece}
-#book{position:relative;perspective:1500px}
-nav{display:grid;gap:5px;max-height:calc(100vh - 190px);overflow:auto;padding-right:3px;scrollbar-width:thin}
-nav button{font-size:10px;padding:8px 9px}
-
-.cover{min-height:78vh;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle at 50% 25%,#fff9e9,#e7d8bd 75%)}.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#896a40;font-weight:700}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}h1{font-size:clamp(42px,6vw,76px);line-height:.98;color:var(--wine);max-width:850px;margin:20px auto}h2{font-size:clamp(30px,4vw,43px);line-height:1.12;color:var(--wine);margin:0 0 14px}h3{font-size:25px;color:var(--forest2);margin:30px 0 8px}h4{font-size:13px;color:#8a603c;margin:22px 0 6px}
-.subtitle{font:italic 24px 'Cormorant Garamond',serif;color:var(--forest2)}.lead{max-width:780px;color:#625447}.cover .lead{font-size:14px}.ornament{color:var(--gold);font-size:32px;margin:18px}.meta{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#89745b}
-p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16px;border-left:2px solid var(--gold);margin:15px 0 24px}
-.callout{padding:18px 20px;background:#e6dfce;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;margin:20px 0}.callout strong{color:var(--wine)}
-.entry{padding:17px 19px;background:#fff9ef;border:1px solid #e1d3bb;border-radius:12px;margin:14px 0}.entry h4{margin:0 0 8px}.entry p:last-child{margin-bottom:0}
-.panorama{background:linear-gradient(135deg,#e7dfce,#f8f0e2);border:1px solid #cbb98e;border-radius:14px;padding:22px;margin:20px 0}.panorama h3{margin-top:0}
-.quote{font:italic 23px/1.45 'Cormorant Garamond',serif;color:var(--wine);padding:22px 26px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:25px 0}
-
-.story-photo{display:flex;align-items:center;gap:18px;max-width:560px;margin:12px 0 24px;padding:12px 15px;background:linear-gradient(135deg,#eee6d6,#fbf6eb);border:1px solid #d8c8a9;border-radius:16px;box-shadow:0 7px 20px rgba(49,37,25,.07)}
-.story-photo img{display:block;flex:0 0 34%;width:34%;max-width:190px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;box-shadow:0 4px 12px rgba(37,28,21,.14)}
-.story-photo figcaption{font-size:12px;line-height:1.55;color:#6b5b4b}
-.story-photo figcaption span{display:block;margin-bottom:5px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#95764c;font-weight:700}
-.story-photo figcaption strong{display:block;margin-bottom:5px;font:600 21px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--wine)}
-.story-photo.self-photo img{flex-basis:128px;width:128px;max-width:128px;aspect-ratio:4/5;object-position:center 25%}
-
-.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid #cbb98e}.pager span{font-size:10px;color:var(--muted)}
-.footer{font-size:10px;color:#827464;margin-top:26px;text-align:center}
-@media(max-width:850px){.shell{display:block;padding:9px}aside{position:relative;top:0;max-height:280px;margin-bottom:10px}nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px;overflow:auto}.page{min-height:75vh;padding:24px 18px}.cover{padding:30px 20px}h1{font-size:44px}.reader-controls{bottom:8px;gap:7px;padding:8px}.reader-controls button{padding:10px 9px;font-size:10px}.reader-status span{max-width:125px}}
-@media (prefers-reduced-motion:reduce){.page.active,.page.is-leaving-next,.page.is-leaving-prev,.page.is-entering-prev{animation:none!important;filter:none!important;transform:none!important;transition:none!important}}
-@media print{body{background:#fff}.shell{display:block;padding:0}aside,.progress,.pager,.reader-controls{display:none!important}.page,.page.is-leaving{display:block!important;position:relative!important;inset:auto!important;min-height:0;border:0;box-shadow:none;border-radius:0;break-after:page;padding:20mm;animation:none!important;transform:none!important;filter:none!important;opacity:1!important}.cover{min-height:90vh}.entry,.callout,.panorama{break-inside:avoid}}
-</style></head>
+.reader-center{min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:9px}
+.reader-counter{font-size:10px;white-space:nowrap;color:#e6d3a7}
+.reader-select{width:100%;min-width:0;border:1px solid #ffffff36;background:#294735;color:#fff4df;border-radius:7px;padding:8px;font:10px Montserrat}
+@media(max-width:650px){
+ .reader{padding:8px 8px 78px}.reader-head{margin-bottom:8px}.reader-brand{font-size:20px}.reader-meta{font-size:8px}
+ .page{padding:19px 17px;border-radius:9px}.page h2{font-size:29px}.page p{font-size:13px;line-height:1.55}
+ .page .story-photo img{width:88px;height:88px;flex-basis:88px}
+ .cover-page{padding:5px!important}.cover-page .cover-art{width:100%;max-height:calc(100vh - 160px)}
+ .reader-controls{bottom:6px;gap:6px;padding:7px}.reader-controls button{padding:9px 10px;font-size:9px}
+ .reader-center{grid-template-columns:auto 1fr;gap:5px}.reader-counter{font-size:9px}.reader-select{font-size:9px;padding:7px 5px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{
+ body{background:white}.reader{max-width:none;padding:0}.reader-head,.top-progress,.reader-controls{display:none!important}
+ .page,.page.is-active{display:flex!important;box-shadow:none;border:0;border-radius:0;break-after:page;padding:18mm;animation:none!important}
+ .cover-page .cover-art{max-height:245mm;width:auto;max-width:100%}
+}
+</style>
+</head>
 <body>
-<div class="progress"><span id="progress"></span></div>
-<div class="shell">
-<aside><div class="brand">Между строк</div><div class="side-sub">Личная книга · декабрь 2026 — март 2027</div><nav id="nav"></nav>
-<div class="side-actions"><button onclick="window.print()">Печать / PDF</button><button onclick="window.open('https://github.com/alla83239-coder/dva-puti/blob/main/alla-three-men/audio-script.md','_blank','noopener')">Текст аудиоразбора</button></div></aside>
+<div class="top-progress"><span id="progress"></span></div>
+<div class="reader">
+<header class="reader-head"><div class="reader-brand">Между строк</div><div class="reader-meta">Личная книга · декабрь 2026 — март 2027</div></header>
 <main id="book">
 <section class="page cover active" data-title="Обложка"><div class="eyebrow">Личная история · три дороги</div><div class="ornament">✧ ✦ ✧</div><h1>Три мужчины.<br>Три истории.<br>Мой выбор</h1><div class="subtitle">Путь к взаимности начинается с возвращения к себе</div><p class="lead">Большой панорамный разбор личной жизни на период с середины декабря 2026 года по март 2027 года. Три разные истории, одна главная развилка и возможность четвёртого пути.</p><div class="ornament">❧</div><div class="meta">Между строк · личная книга</div><div class="pager"><span>01 · Начало</span><button onclick="go(1)">Открыть книгу →</button></div></section>
 
@@ -220,151 +226,161 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 <div class="meta">Между строк · личная книга · декабрь 2026 — март 2027</div>
 <div class="pager"><button onclick="go(12)">← Назад</button><span>14 · Конец</span><button onclick="go(0)">К обложке ↑</button></div></section>
 </main>
-<div class="reader-controls" aria-label="Переходы между экранами книги">
-  <button id="prev-screen" type="button" aria-label="Предыдущий экран">← Назад</button>
-  <div class="reader-status" aria-live="polite"><strong id="screen-number">Экран 01</strong><span id="screen-title">Обложка</span></div>
-  <button id="next-screen" type="button" aria-label="Следующий экран">Далее →</button>
 </div>
+<div class="reader-controls" aria-label="Перелистывание книги">
+<button id="prev" type="button" disabled>← Назад</button>
+<div class="reader-center"><span class="reader-counter" id="counter">01 / 01</span><select class="reader-select" id="jump" aria-label="Перейти к экрану"></select></div>
+<button id="next" type="button">Далее →</button>
 </div>
 <script>
-const book=document.getElementById('book'),nav=document.getElementById('nav'),bar=document.getElementById('progress');
-const prevButton=document.getElementById('prev-screen'),nextButton=document.getElementById('next-screen');
-const screenNumber=document.getElementById('screen-number'),screenTitle=document.getElementById('screen-title');
+const book=document.getElementById('book');
+const sourcePages=[...book.querySelectorAll(':scope > .page')];
+const coverData='data:image/jpeg;base64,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';
+const screens=[];
+function addScreen(title,kicker,nodes=[],kind=''){
+ const page=document.createElement('section');
+ page.className='page '+kind;
+ page.dataset.title=title;
+ if(kicker){const eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent=kicker;page.appendChild(eyebrow);}
+ if(title){const heading=document.createElement('h2');heading.textContent=title;page.appendChild(heading);}
+ nodes.filter(Boolean).forEach(node=>page.appendChild(node.cloneNode(true)));
+ screens.push(page);return page;
+}
+function directChildren(section,selector){return [...section.children].filter(el=>el.matches(selector));}
+function plainQuestion(section,title,kicker,nodes){
+ return addScreen(title,kicker,nodes);
+}
+const byTitle=title=>sourcePages.find(page=>page.dataset.title===title);
+const originalCover=sourcePages.find(page=>page.classList.contains('cover'));
+const cover=document.createElement('section');cover.className='page cover-page';
+cover.dataset.title='Обложка';
+const coverImg=document.createElement('img');coverImg.className='cover-art';coverImg.src=coverData;
+coverImg.alt='Карандашная обложка: женщина и три мужских образа на фоне трёх дорог';
+cover.appendChild(coverImg);screens.push(cover);
 
-function makeScreen(title,kicker,nodes){
-  const screen=document.createElement('section');screen.className='page question-page';screen.dataset.title=title;
-  const eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent=kicker;
-  const heading=document.createElement('h2');heading.textContent=title;
-  screen.append(eyebrow,heading);nodes.filter(Boolean).forEach(node=>screen.appendChild(node));return screen;
+const intro=byTitle('Как читать эту книгу');
+addScreen('Как читать эту книгу','ПЕРЕД НАЧАЛОМ',[...intro.children].filter(el=>!el.classList.contains('pager')&&!el.classList.contains('eyebrow')&&!/^H[12]$/.test(el.tagName)),'intro-page');
+
+const overview=byTitle('Общая картина');
+const overviewP=[...overview.querySelectorAll(':scope > p')];
+const overviewQuestions=['Что сейчас происходит?','Как изменится эмоциональное состояние?','Какие возможности и неожиданные повороты могут открыться?','Какая главная тенденция периода?'];
+overviewQuestions.forEach((title,i)=>addScreen(title,'ОБЩАЯ КАРТИНА · ВОПРОС '+(i+1)+' ИЗ 4',[overviewP[i]]));
+for(const entry of directChildren(overview,'.entry')){
+ const title=entry.querySelector('h4')?.textContent.trim()||'Дополнение';
+ addScreen(title,'ОБЩАЯ КАРТИНА · ИТОГ',[...entry.children].filter(el=>el.tagName!=='H4'));
 }
-function addAfter(anchor,screen){anchor.insertAdjacentElement('afterend',screen);return screen;}
-function splitParagraphs(section,titles,kicker,groups){
-  const ps=[...section.querySelectorAll(':scope > p')];let anchor=section;
-  titles.forEach((title,i)=>{
-    const ids=(groups&&groups[i])||[i],nodes=ids.map(n=>ps[n]).filter(Boolean);
-    if(!nodes.length)return;
-    const screen=makeScreen(title,kicker+' · '+(i+1)+' ИЗ '+titles.length,nodes);
-    anchor=addAfter(anchor,screen);
-  });
-  return anchor;
+const overviewCallout=overview.querySelector(':scope > .callout');
+if(overviewCallout)addScreen('Итог общей картины','ГЛАВА I · ВЫВОД',[overviewCallout]);
+
+function addStory(title,shortName,kicker){
+ const section=byTitle(title);
+ const introNodes=[...section.children].filter(el=>el.matches('.chapter-intro,.story-photo'));
+ addScreen(title,kicker,introNodes);
+ const entries=directChildren(section,'.entry');
+ entries.forEach((entry,i)=>{
+  const q=entry.querySelector('h4')?.textContent.trim()||'Вопрос '+(i+1);
+  addScreen(q,shortName.toUpperCase()+' · ВОПРОС '+(i+1)+' ИЗ '+entries.length,[...entry.children].filter(el=>el.tagName!=='H4'));
+ });
+ const result=section.querySelector(':scope > .callout');
+ if(result)addScreen('Вывод по истории с '+shortName,shortName.toUpperCase()+' · ИТОГ',[result]);
 }
-const originals=[...book.querySelectorAll(':scope > .page')];
-for(const section of originals){
-  const owner=section.dataset.title||'Раздел';let anchor=section;
-  if(owner==='Общая картина'){
-    anchor=splitParagraphs(section,[
-      'Что сейчас происходит?','Как изменится эмоциональное состояние?',
-      'Какие возможности и неожиданные повороты могут открыться?','Какая главная тенденция периода?'
-    ],'ОБЩАЯ КАРТИНА · ВОПРОС');
-  }
-  if(owner==='Ты сама'){
-    const ps=[...section.querySelectorAll(':scope > p')],panorama=section.querySelector(':scope > .panorama');
-    const titles=[
-      'Чего тебе не хватает?','Какие отношения ты хочешь без страха одиночества?',
-      'Где надежда смешивается с реальностью?','Что удерживает в незавершённых историях?',
-      'Как отличить настоящую близость от эмоциональной борьбы?',
-      'Какой сценарий наиболее благоприятен?','Что пора отпустить?','Главный совет'
-    ];
-    const groups=[[ps[0]],[ps[1]],[ps[2]],[ps[3]],[...(panorama?[panorama]:[]),ps[4]],[ps[5]],[ps[6]],[ps[7]]];
-    titles.forEach((title,i)=>{
-      const screen=makeScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8',groups[i].filter(Boolean));
-      screen.dataset.title='Ты сама · '+title;anchor=addAfter(anchor,screen);
-    });
-  }
-  if(owner==='Четвёртая дорога'){
-    const ps=[...section.querySelectorAll(':scope > p')];
-    const titles=[
-      'Что произойдёт, если перестать вкладываться во все три истории?',
-      'Что изменится в жизни?','Появится ли возможность новых отношений?',
-      'Что ты приобретёшь?','Что придётся отпустить?','Какой будет личная жизнь к марту?'
-    ];
-    let acquired=null,released=null;
-    if(ps[4]){
-      const full=ps[4].textContent.trim(),marker='Отпустить придётся',cut=full.indexOf(marker);
-      if(cut>0){acquired=document.createElement('p');acquired.textContent=full.slice(0,cut).trim();released=document.createElement('p');released.textContent=full.slice(cut).trim();ps[4].remove();}
-    }
-    const groups=[[ps[0]],[ps[1],ps[2]],[ps[3]],[acquired||ps[4]],[released],[ps[5]]];
-    titles.forEach((title,i)=>{
-      const screen=makeScreen(title,'ЧЕТВЁРТАЯ ДОРОГА · ВОПРОС '+(i+1)+' ИЗ 6',groups[i].filter(Boolean));
-      anchor=addAfter(anchor,screen);
-    });
-  }
-  const entries=[...section.querySelectorAll(':scope > .entry')];
-  if(entries.length){
-    const who=owner.split(' · ')[0],label=who==='Общая картина'?'ОБЩАЯ КАРТИНА':'ИСТОРИЯ С '+who.toUpperCase();
-    entries.forEach((entry,i)=>{
-      const h4=entry.querySelector('h4'),title=h4?h4.textContent.trim():'Вопрос '+(i+1);
-      if(h4)h4.remove();entry.classList.add('question-content');
-      const screen=makeScreen(title,label+' · ВОПРОС '+(i+1)+' ИЗ '+entries.length,[entry]);
-      screen.dataset.title=who+' · '+title;anchor=addAfter(anchor,screen);
-    });
-    const conclusion=section.querySelector(':scope > .callout');
-    if(conclusion){
-      const title=who==='Общая картина'?'Итог общей картины':'Итог истории с '+who;
-      const screen=makeScreen(title,'ВЫВОД · '+label,[conclusion]);screen.dataset.title=title;anchor=addAfter(anchor,screen);
-    }
-  }
+addStory('Коля · индивидуальная история','Коля','ГЛАВА II · ИСТОРИЯ ПЕРВАЯ');
+addStory('Вова · индивидуальная история','Вова','ГЛАВА III · ИСТОРИЯ ВТОРАЯ');
+addStory('Слава · индивидуальная история','Слава','ГЛАВА IV · ИСТОРИЯ ТРЕТЬЯ');
+
+const self=byTitle('Ты сама'),selfP=[...self.querySelectorAll(':scope > p')],selfPanorama=self.querySelector(':scope > .panorama');
+const selfTitles=['Чего тебе не хватает?','Какие отношения ты хочешь без страха одиночества?','Где надежда смешивается с реальностью?','Что удерживает в незавершённых историях?','Как отличить настоящую близость от эмоциональной борьбы?','Какой сценарий наиболее благоприятен?','Что пора отпустить?','Главный совет'];
+const selfNodes=[[selfP[0]],[selfP[1]],[selfP[2]],[selfP[3]],[selfPanorama,selfP[4]],[selfP[5]],[selfP[6]],[selfP[7]]];
+selfTitles.forEach((title,i)=>addScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8',selfNodes[i]));
+
+const fourth=byTitle('Четвёртая дорога');
+const fourthP=[...fourth.querySelectorAll(':scope > p')];
+const fourthTitles=['Что произойдёт, если перестать вкладываться во все три истории?','Что изменится в жизни?','Появится ли возможность новых отношений?','Что ты приобретёшь?','Что придётся отпустить?','Какой будет личная жизнь к марту?'];
+let acquired=fourthP[4],released=null;
+if(acquired){
+ const txt=acquired.textContent,marker='Отпустить придётся',idx=txt.indexOf(marker);
+ if(idx>0){const first=document.createElement('p');first.textContent=txt.slice(0,idx).trim();released=document.createElement('p');released.textContent=txt.slice(idx).trim();acquired=first;}
 }
-const splitTitles=['Три дороги · сравнение','Если продолжить истории','Главная развилка','Панорамный разбор без карт','Практические ориентиры'];
-for(const section of originals){
-  if(!splitTitles.includes(section.dataset.title))continue;
-  const heads=[...section.querySelectorAll(':scope > h3')];let anchor=section;
-  heads.forEach((head,i)=>{
-    const nodes=[];let next=head.nextElementSibling;
-    while(next&&next.tagName!=='H3'&&!next.classList.contains('callout')&&!next.classList.contains('pager')){
-      const node=next;next=next.nextElementSibling;nodes.push(node);
-    }
-    const title=head.textContent.trim();head.remove();
-    const screen=makeScreen(title,'ТЕМА · '+section.dataset.title.toUpperCase()+' · '+(i+1)+' ИЗ '+heads.length,nodes);
-    screen.dataset.title=title;anchor=addAfter(anchor,screen);
-  });
+const fourthNodes=[[fourthP[0]],[fourthP[1],fourthP[2]],[fourthP[3]],[acquired],[released],[fourthP[5]]];
+fourthTitles.forEach((title,i)=>addScreen(title,'ЧЕТВЁРТАЯ ДОРОГА · ВОПРОС '+(i+1)+' ИЗ 6',fourthNodes[i]));
+
+function splitByH3(section,prefix,chunkSize=3){
+ const heads=[...section.querySelectorAll(':scope > h3')];
+ heads.forEach((head,idx)=>{
+  const nodes=[];let next=head.nextElementSibling;
+  while(next&&next.tagName!=='H3'&&!next.classList.contains('pager')&&!next.classList.contains('callout')){
+   const node=next;next=next.nextElementSibling;nodes.push(node);
+  }
+  const paragraphs=nodes.filter(n=>n.tagName==='P');
+  const extras=nodes.filter(n=>n.tagName!=='P');
+  if(paragraphs.length<=chunkSize){
+   addScreen(head.textContent.trim(),prefix.toUpperCase()+' · '+(idx+1)+' ИЗ '+heads.length,[...extras,...paragraphs]);
+  }else{
+   for(let i=0;i<paragraphs.length;i+=chunkSize){
+    addScreen(head.textContent.trim()+(i? ' · продолжение':''),prefix.toUpperCase()+' · '+(idx+1)+' ИЗ '+heads.length+' · ЧАСТЬ '+(Math.floor(i/chunkSize)+1),[...(i===0?extras:[]),...paragraphs.slice(i,i+chunkSize)]);
+   }
+  }
+ });
+ const callout=section.querySelector(':scope > .callout');
+ if(callout)addScreen('Важное уточнение',prefix.toUpperCase()+' · ВЫВОД',[callout]);
+ const used=new Set(heads);
 }
-document.querySelectorAll('.pager').forEach(p=>{if(!p.closest('.cover'))p.remove();});
-const pages=[...book.querySelectorAll(':scope > .page')];let current=0,transitionTimer=null;
-const navButtons=[];
+splitByH3(byTitle('Три дороги · сравнение'),'СРАВНИТЕЛЬНАЯ МАТРИЦА',2);
+splitByH3(byTitle('Если продолжить истории'),'ЕСЛИ ПРОДОЛЖИТЬ ИСТОРИИ',2);
+splitByH3(byTitle('Главная развилка'),'ГЛАВНАЯ РАЗВИЛКА',2);
+
+// The panoramic chapter is split into short reading screens, with no card names.
+const panorama=byTitle('Панорамный разбор без карт');
+const panoramaHeads=[...panorama.querySelectorAll(':scope > h3')];
+panoramaHeads.forEach((head,idx)=>{
+ const paragraphs=[];let next=head.nextElementSibling;
+ while(next&&next.tagName!=='H3'&&!next.classList.contains('pager')){if(next.tagName==='P')paragraphs.push(next);next=next.nextElementSibling;}
+ for(let i=0;i<paragraphs.length;i+=2){
+  const suffix=paragraphs.length>2?' · часть '+(Math.floor(i/2)+1):'';
+  addScreen(head.textContent.trim()+suffix,'БОЛЬШАЯ ПАНОРАМА · '+(idx+1)+' ИЗ '+panoramaHeads.length,paragraphs.slice(i,i+2));
+ }
+});
+splitByH3(byTitle('Практические ориентиры'),'ПРАКТИЧЕСКИЕ ОРИЕНТИРЫ',2);
+
+const ending=byTitle('Заключение');
+addScreen('Твой выбор — это возвращение к себе','ЭПИЛОГ',[...ending.children].filter(el=>el.tagName!=='H2'&&!el.classList.contains('eyebrow')&&!el.classList.contains('pager')));
+
+// Replace the old long chapters completely: one screen exists in the reader at a time.
+book.replaceChildren(...screens);
+const pages=[...book.children];
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+const counter=document.getElementById('counter'),jump=document.getElementById('jump'),progress=document.getElementById('progress');
+let current=0;
 pages.forEach((page,i)=>{
-  const button=document.createElement('button');button.type='button';
-  button.textContent=String(i+1).padStart(2,'0')+' · '+(page.dataset.title||'Экран');
-  button.title=page.dataset.title||'Экран';button.addEventListener('click',()=>go(i));
-  nav.appendChild(button);navButtons.push(button);
+ const option=document.createElement('option');option.value=String(i);option.textContent=String(i+1).padStart(2,'0')+' · '+page.dataset.title;jump.appendChild(option);
 });
-function updateReader(){
-  const page=pages[current];bar.style.width=((current+1)/pages.length*100)+'%';
-  screenNumber.textContent='ЭКРАН '+String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
-  screenTitle.textContent=page.dataset.title||'Книга';prevButton.disabled=current===0;
-  nextButton.textContent=current===pages.length-1?'К обложке ↺':'Далее →';
-  nextButton.setAttribute('aria-label',current===pages.length-1?'Вернуться к обложке':'Следующий экран');
-  navButtons.forEach((b,i)=>{const active=i===current;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  navButtons[current]?.scrollIntoView({block:'nearest',behavior:'smooth'});
+function showScreen(index,fromUser=true){
+ const target=Math.max(0,Math.min(pages.length-1,index));
+ pages.forEach((page,i)=>{page.classList.toggle('is-active',i===target);page.setAttribute('aria-hidden',i===target?'false':'true');});
+ current=target;jump.value=String(current);
+ counter.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+ progress.style.width=((current+1)/pages.length*100)+'%';
+ prev.disabled=current===0;next.textContent=current===pages.length-1?'К обложке ↺':'Далее →';
+ if(fromUser)window.scrollTo({top:0,behavior:'auto'});
 }
-function go(index){
-  const target=Math.max(0,Math.min(pages.length-1,index));if(target===current){updateReader();return;}
-  clearTimeout(transitionTimer);
-  pages.forEach(p=>p.classList.remove('is-leaving','is-leaving-next','is-leaving-prev','is-entering-prev'));
-  const previous=pages[current],next=pages[target],reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const direction=target>current?'next':'prev';previous.classList.remove('active');next.classList.add('active');
-  if(!reduced){
-    previous.classList.add('is-leaving','is-leaving-'+direction);
-    if(direction==='prev')next.classList.add('is-entering-prev');
-    transitionTimer=setTimeout(()=>{previous.classList.remove('is-leaving','is-leaving-next','is-leaving-prev');next.classList.remove('is-entering-prev');},480);
-  }
-  current=target;updateReader();window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
-}
-prevButton.addEventListener('click',()=>go(current-1));
-nextButton.addEventListener('click',()=>go(current===pages.length-1?0:current+1));
+prev.addEventListener('click',()=>showScreen(current-1));
+next.addEventListener('click',()=>showScreen(current===pages.length-1?0:current+1));
+jump.addEventListener('change',()=>showScreen(Number(jump.value)));
 document.addEventListener('keydown',event=>{
-  const tag=event.target?.tagName?.toLowerCase();
-  if(['input','textarea','select'].includes(tag)||event.altKey||event.ctrlKey||event.metaKey)return;
-  if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();go(current+1);}
-  if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();go(current-1);}
-  if(event.key==='Home'){event.preventDefault();go(0);}if(event.key==='End'){event.preventDefault();go(pages.length-1);}
+ const tag=event.target?.tagName?.toLowerCase();
+ if(['select','input','textarea'].includes(tag)||event.altKey||event.ctrlKey||event.metaKey)return;
+ if(['ArrowRight','PageDown',' '].includes(event.key)){event.preventDefault();showScreen(current+1);}
+ if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();showScreen(current-1);}
+ if(event.key==='Home'){event.preventDefault();showScreen(0);}
+ if(event.key==='End'){event.preventDefault();showScreen(pages.length-1);}
 });
-let touchStartX=0,touchStartY=0;
-book.addEventListener('touchstart',event=>{const t=event.changedTouches[0];touchStartX=t.clientX;touchStartY=t.clientY;},{passive:true});
-book.addEventListener('touchend',event=>{
-  if(event.target.closest('button,a,input,textarea,select'))return;
-  const t=event.changedTouches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;
-  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)go(current+(dx<0?1:-1));
-},{passive:true});
-go(0);
-</script></body></html>
+let sx=0,sy=0;
+book.addEventListener('pointerdown',event=>{sx=event.clientX;sy=event.clientY;});
+book.addEventListener('pointerup',event=>{
+ if(event.target.closest('button,a,select'))return;
+ const dx=event.clientX-sx,dy=event.clientY-sy;
+ if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.3)showScreen(current+(dx<0?1:-1));
+});
+showScreen(0,false);
+</script>
+</body></html>
