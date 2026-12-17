@@ -20,7 +20,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34513b 0%,#1b3325 55
 .reader-brand{font:600 25px 'Cormorant Garamond',Georgia,serif;color:#e4d1a5;white-space:nowrap;letter-spacing:.02em}
 .reader-meta{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#d9cdb9;text-align:right}
 #book{position:relative;min-width:0;perspective:1800px}
-.page{display:none!important;min-height:390px;margin:0;padding:25px clamp(22px,3.8vw,42px);background:linear-gradient(125deg,#f8f2e7 0%,#f1e8d8 52%,#eee2cf 100%);border:1px solid #bda576;border-radius:8px;box-shadow:0 18px 42px #07150e70, inset 0 0 0 7px rgba(255,255,255,.22), inset 0 0 0 8px rgba(173,146,101,.18);overflow:hidden;position:relative;transform-origin:left center;backface-visibility:hidden}
+.page{display:none!important;min-height:calc(100vh - 188px);margin:0;padding:25px clamp(22px,3.8vw,42px);background:linear-gradient(125deg,#f8f2e7 0%,#f1e8d8 52%,#eee2cf 100%);border:1px solid #bda576;border-radius:8px;box-shadow:0 18px 42px #07150e70, inset 0 0 0 7px rgba(255,255,255,.22), inset 0 0 0 8px rgba(173,146,101,.18);overflow:hidden;position:relative;transform-origin:left center;backface-visibility:hidden}
 .page:before{content:"";position:absolute;inset:13px;border:1px solid rgba(176,149,104,.48);pointer-events:none;z-index:0}
 .page:after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,transparent,rgba(102,77,43,.045));pointer-events:none}
 .page>*{position:relative;z-index:1}
@@ -48,6 +48,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34513b 0%,#1b3325 55
 .audio-panel strong{display:block;margin:3px 0 7px;font:600 20px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--forest2)}
 .audio-panel .audio-note{font-size:10px;color:#75695c;margin-top:5px}
 .audio-panel audio{display:block;width:100%;height:38px;margin-top:4px}
+.audio-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.audio-list .audio-panel{margin:0;max-width:none;min-height:112px;background:#294735;color:#fff4e2;border-color:#a88b53;display:flex;flex-direction:column}
+.audio-list .audio-panel .audio-label{color:#dfc58e}
+.audio-list .audio-panel strong{color:#fff1d7;font-size:19px}
+.audio-list .audio-panel .audio-note{color:#ddcfb3}
+.audio-list .audio-panel audio{margin-top:auto}
+.audio-screen .chapter-intro{max-width:820px}
+@media(max-width:650px){.audio-list{grid-template-columns:1fr;gap:9px}.audio-list .audio-panel{min-height:0}.audio-list .audio-panel audio{margin-top:4px}}
+
 
 .page .story-photo{display:flex;align-items:center;gap:14px;max-width:530px;margin:8px 0 0;padding:9px 12px;background:#eee6d8;border:1px solid #d8c8a9;border-radius:10px}
 .page .story-photo img{width:112px;height:112px;flex:0 0 112px;object-fit:cover;border-radius:8px}
@@ -73,7 +82,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34513b 0%,#1b3325 55
 .cover-title h1{margin:0 0 8px;color:#294735;font:italic 600 clamp(32px,4.3vw,48px)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em}
 .cover-subtitle{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#705b3d}
 .cover-meta{position:relative;z-index:3;text-align:center;margin-top:3px;color:#8c7654;font-size:9px;letter-spacing:.16em}
-.intro-page{min-height:420px}
+.intro-page{min-height:calc(100vh - 188px)}
 
 .reader-controls{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100;width:min(660px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 10px;background:#14291e;border:1px solid #c5a45e;border-radius:10px;box-shadow:0 9px 26px #0005;color:#f5eddf}
 .reader-controls button{border:1px solid #b99450;border-radius:8px;background:#e7d4a9;color:#2c281e;padding:9px 12px;font:600 10px Montserrat;cursor:pointer;white-space:nowrap}
@@ -83,9 +92,9 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#34513b 0%,#1b3325 55
 .reader-select{width:100%;min-width:0;border:1px solid #ffffff36;background:#294735;color:#fff4df;border-radius:7px;padding:8px;font:10px Montserrat}
 @media(max-width:650px){
  .reader{padding:10px 8px 78px}.reader-head{margin-bottom:9px}.reader-brand{font-size:21px}.reader-meta{font-size:8px}
- .page{min-height:390px;padding:23px 18px;border-radius:8px}.page h2{font-size:29px}.page p{font-size:13px;line-height:1.5}
+ .page{min-height:calc(100svh - 162px);padding:23px 18px;border-radius:8px}.page h2{font-size:29px}.page p{font-size:13px;line-height:1.5}
  .page .story-photo img{width:88px;height:88px;flex-basis:88px}
- .cover-page{padding:0!important;min-height:0!important}.cover-artwork{height:calc(100vh - 170px);min-height:530px;padding:18px 12px 10px}.cover-trio{gap:7px;padding:10px 10px 0;height:37%}.cover-sketch{padding:4px 4px 13px}.cover-sketch figcaption{font-size:10px}.cover-portrait{width:110px;height:122px;top:-45px}.cover-title{left:3%;right:3%;bottom:38px;padding:60px 5px 7px}.cover-title h1{font-size:clamp(27px,8vw,36px)}.cover-subtitle{font-size:7px;letter-spacing:.12em}
+ .cover-page{padding:0!important;min-height:0!important}.cover-artwork{height:calc(100svh - 180px);min-height:490px;padding:15px 12px 8px}.cover-trio{gap:7px;padding:10px 10px 0;height:37%}.cover-sketch{padding:4px 4px 13px}.cover-sketch figcaption{font-size:10px}.cover-portrait{width:110px;height:122px;top:-45px}.cover-title{left:3%;right:3%;bottom:38px;padding:60px 5px 7px}.cover-title h1{font-size:clamp(27px,8vw,36px)}.cover-subtitle{font-size:7px;letter-spacing:.12em}
  .reader-controls{bottom:6px;gap:6px;padding:7px}.reader-controls button{padding:9px 10px;font-size:9px}
  .reader-center{grid-template-columns:auto 1fr;gap:5px}.reader-counter{font-size:9px}.reader-select{font-size:9px;padding:7px 5px}
 }
@@ -331,7 +340,7 @@ addScreen('Как читать эту книгу','ПЕРЕД НАЧАЛОМ',[.
 const overview=byTitle('Общая картина');
 const overviewP=[...overview.querySelectorAll(':scope > p')];
 const overviewQuestions=['Что сейчас происходит?','Как изменится эмоциональное состояние?','Какие возможности и неожиданные повороты могут открыться?','Какая главная тенденция периода?'];
-overviewQuestions.forEach((title,i)=>addScreen(title,'ОБЩАЯ КАРТИНА · ВОПРОС '+(i+1)+' ИЗ 4',[overviewP[i],...(i===0?[makeAudioPanel('Общие тенденции','01-general-trends.m4a','02:29')]:[])]));
+overviewQuestions.forEach((title,i)=>addScreen(title,'ОБЩАЯ КАРТИНА · ВОПРОС '+(i+1)+' ИЗ 4',[overviewP[i]]));
 for(const entry of directChildren(overview,'.entry')){
  const title=entry.querySelector('h4')?.textContent.trim()||'Дополнение';
  addScreen(title,'ОБЩАЯ КАРТИНА · ИТОГ',[...entry.children].filter(el=>el.tagName!=='H4'));
@@ -342,7 +351,6 @@ if(overviewCallout)addScreen('Итог общей картины','ГЛАВА I 
 function addStory(title,shortName,kicker,audioFile,audioDuration){
  const section=byTitle(title);
  const introNodes=[...section.children].filter(el=>el.matches('.chapter-intro,.story-photo'));
- introNodes.push(makeAudioPanel('Аудиоразбор · '+shortName,audioFile,audioDuration));
  addScreen(title,kicker,introNodes);
  const entries=directChildren(section,'.entry');
  entries.forEach((entry,i)=>{
@@ -358,7 +366,7 @@ addStory('Слава · индивидуальная история','Слава
 
 const self=byTitle('Ты сама'),selfP=[...self.querySelectorAll(':scope > p')],selfPanorama=self.querySelector(':scope > .panorama');
 const selfTitles=['Чего тебе не хватает?','Какие отношения ты хочешь без страха одиночества?','Где надежда смешивается с реальностью?','Что удерживает в незавершённых историях?','Как отличить настоящую близость от эмоциональной борьбы?','Какой сценарий наиболее благоприятен?','Что пора отпустить?','Главный совет'];
-const selfNodes=[[selfP[0],makeAudioPanel('Аудиоразбор · Алла','05-alla.m4a','02:22')],[selfP[1]],[selfP[2]],[selfP[3]],[selfPanorama,selfP[4]],[selfP[5]],[selfP[6]],[selfP[7]]];
+const selfNodes=[[selfP[0]],[selfP[1]],[selfP[2]],[selfP[3]],[selfPanorama,selfP[4]],[selfP[5]],[selfP[6]],[selfP[7]]];
 selfTitles.forEach((title,i)=>addScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8',selfNodes[i]));
 
 const fourth=byTitle('Четвёртая дорога');
@@ -369,10 +377,10 @@ if(acquired){
  const txt=acquired.textContent,marker='Отпустить придётся',idx=txt.indexOf(marker);
  if(idx>0){const first=document.createElement('p');first.textContent=txt.slice(0,idx).trim();released=document.createElement('p');released.textContent=txt.slice(idx).trim();acquired=first;}
 }
-const fourthNodes=[[fourthP[0],makeAudioPanel('Четвёртая дорога · никого не выбирать','06-fourth-road.m4a','01:55')],[fourthP[1],fourthP[2]],[fourthP[3]],[acquired],[released],[fourthP[5]]];
+const fourthNodes=[[fourthP[0]],[fourthP[1],fourthP[2]],[fourthP[3]],[acquired],[released],[fourthP[5]]];
 fourthTitles.forEach((title,i)=>addScreen(title,'ЧЕТВЁРТАЯ ДОРОГА · ВОПРОС '+(i+1)+' ИЗ 6',fourthNodes[i]));
 
-function splitByH3(section,prefix,chunkSize=3,audioSpec=null){
+function splitByH3(section,prefix,chunkSize=3){
  const heads=[...section.querySelectorAll(':scope > h3')];
  heads.forEach((head,idx)=>{
   const nodes=[];let next=head.nextElementSibling;
@@ -381,26 +389,25 @@ function splitByH3(section,prefix,chunkSize=3,audioSpec=null){
   }
   const paragraphs=nodes.filter(n=>n.tagName==='P');
   const extras=nodes.filter(n=>n.tagName!=='P');
-  const audioNode=idx===0&&audioSpec?[makeAudioPanel(audioSpec.title,audioSpec.file,audioSpec.duration)]:[];
   if(paragraphs.length<=chunkSize){
-   addScreen(head.textContent.trim(),prefix.toUpperCase()+' · '+(idx+1)+' ИЗ '+heads.length,[...extras,...paragraphs,...audioNode]);
+   addScreen(head.textContent.trim(),prefix.toUpperCase()+' · '+(idx+1)+' ИЗ '+heads.length,[...extras,...paragraphs]);
   }else{
    for(let i=0;i<paragraphs.length;i+=chunkSize){
-    addScreen(head.textContent.trim()+(i?' · продолжение':''),prefix.toUpperCase()+' · '+(idx+1)+' ИЗ '+heads.length+' · ЧАСТЬ '+(Math.floor(i/chunkSize)+1),[...(i===0?extras:[]),...paragraphs.slice(i,i+chunkSize),...(i===0?audioNode:[])]);
+    addScreen(head.textContent.trim()+(i?' · продолжение':''),prefix.toUpperCase()+' · '+(idx+1)+' ИЗ '+heads.length+' · ЧАСТЬ '+(Math.floor(i/chunkSize)+1),[...(i===0?extras:[]),...paragraphs.slice(i,i+chunkSize)]);
    }
   }
  });
  const callout=section.querySelector(':scope > .callout');
  if(callout)addScreen('Важное уточнение',prefix.toUpperCase()+' · ВЫВОД',[callout]);
 }
-splitByH3(byTitle('Три дороги · сравнение'),'СРАВНИТЕЛЬНАЯ МАТРИЦА',2,{title:'Сводная запись',file:'07-comparative-summary.m4a',duration:'01:33'});
+splitByH3(byTitle('Три дороги · сравнение'),'СРАВНИТЕЛЬНАЯ МАТРИЦА',2);
 splitByH3(byTitle('Если продолжить истории'),'ЕСЛИ ПРОДОЛЖИТЬ ИСТОРИИ',2);
-splitByH3(byTitle('Главная развилка'),'ГЛАВНАЯ РАЗВИЛКА',2,{title:'Развилка · осознанный выбор',file:'08-main-fork.m4a',duration:'01:34'});
+splitByH3(byTitle('Главная развилка'),'ГЛАВНАЯ РАЗВИЛКА',2);
 
 // The panoramic chapter is split into short reading screens, with no card names.
 const panorama=byTitle('Панорамный разбор без карт');
 const panoramaIntro=panorama.querySelector(':scope > .chapter-intro');
-if(panoramaIntro)addScreen('Три истории через призму всего расклада','БОЛЬШАЯ ПАНОРАМА · ВСТУПЛЕНИЕ',[panoramaIntro,makeAudioPanel('Большая панорама','09-panorama.m4a','09:25')]);
+if(panoramaIntro)addScreen('Три истории через призму всего расклада','БОЛЬШАЯ ПАНОРАМА · ВСТУПЛЕНИЕ',[panoramaIntro]);
 const panoramaHeads=[...panorama.querySelectorAll(':scope > h3')];
 panoramaHeads.forEach((head,idx)=>{
  const paragraphs=[];let next=head.nextElementSibling;
@@ -416,7 +423,27 @@ splitByH3(byTitle('Практические ориентиры'),'ПРАКТИЧ
 
 const ending=byTitle('Заключение');
 const finaleScreen=addScreen('Твой выбор — это возвращение к себе','ЭПИЛОГ',[...ending.children].filter(el=>el.tagName!=='H2'&&!el.classList.contains('eyebrow')&&!el.classList.contains('pager')));
-finaleScreen.appendChild(makeAudioPanel('Финальная аудиозапись','10-finale.m4a','01:09'));
+
+// Отдельный раздел аудиосопровождения — все записи собраны вместе, как в книге Алёны.
+const audioIntro=document.createElement('p');
+audioIntro.className='chapter-intro';
+audioIntro.textContent='Здесь собраны все десять оригинальных аудиозаписей разбора. Можно слушать главы отдельно или вернуться к большой панораме в конце. Основной текст книги остаётся чистым и не прерывается встроенными проигрывателями.';
+const audioList=document.createElement('div');audioList.className='audio-list';
+const audioTracks=[
+ ['01 · Общая картина и тенденции','01-general-trends.m4a','02:29'],
+ ['02 · История с Колей','02-kolya.m4a','04:12'],
+ ['03 · История с Вовой','03-vova.m4a','03:49'],
+ ['04 · История со Славой','04-slava.m4a','03:18'],
+ ['05 · Самое важное — Алла','05-alla.m4a','02:22'],
+ ['06 · Четвёртая дорога: никого не выбирать','06-fourth-road.m4a','01:55'],
+ ['07 · Сравнение трёх историй','07-comparative-summary.m4a','01:33'],
+ ['08 · Главная развилка и осознанный выбор','08-main-fork.m4a','01:34'],
+ ['09 · Большая панорама трёх историй','09-panorama.m4a','09:25'],
+ ['10 · Финал. Возвращение к себе','10-finale.m4a','01:09']
+];
+audioTracks.forEach(([title,filename,duration])=>audioList.appendChild(makeAudioPanel(title,filename,duration)));
+addScreen('Слушай в своём темпе','ГОЛОС АЛЛЫ · АУДИОСОПРОВОЖДЕНИЕ',[audioIntro,audioList],'audio-screen');
+
 
 // Replace the old long chapters completely: one screen exists in the reader at a time.
 book.replaceChildren(...screens);
