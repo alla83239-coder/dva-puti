@@ -246,12 +246,13 @@ function splitParagraphs(section,titles,kicker,groups){
     const screen=makeScreen(title,kicker+' · '+(i+1)+' ИЗ '+titles.length,nodes);
     anchor=addAfter(anchor,screen);
   });
+  return anchor;
 }
 const originals=[...book.querySelectorAll(':scope > .page')];
 for(const section of originals){
   const owner=section.dataset.title||'Раздел';let anchor=section;
   if(owner==='Общая картина'){
-    splitParagraphs(section,[
+    anchor=splitParagraphs(section,[
       'Что сейчас происходит?','Как изменится эмоциональное состояние?',
       'Какие возможности и неожиданные повороты могут открыться?','Какая главная тенденция периода?'
     ],'ОБЩАЯ КАРТИНА · ВОПРОС');
@@ -266,7 +267,7 @@ for(const section of originals){
     ];
     const groups=[[ps[0]],[ps[1]],[ps[2]],[ps[3]],[...(panorama?[panorama]:[]),ps[4]],[ps[5]],[ps[6]],[ps[7]]];
     titles.forEach((title,i)=>{
-      const screen=makeScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8,groups[i].filter(Boolean));
+      const screen=makeScreen(title,'ТЫ САМА · ВОПРОС '+(i+1)+' ИЗ 8',groups[i].filter(Boolean));
       screen.dataset.title='Ты сама · '+title;anchor=addAfter(anchor,screen);
     });
   }
