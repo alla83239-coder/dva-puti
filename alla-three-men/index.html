@@ -23,6 +23,14 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 .entry{padding:17px 19px;background:#fff9ef;border:1px solid #e1d3bb;border-radius:12px;margin:14px 0}.entry h4{margin:0 0 8px}.entry p:last-child{margin-bottom:0}
 .panorama{background:linear-gradient(135deg,#e7dfce,#f8f0e2);border:1px solid #cbb98e;border-radius:14px;padding:22px;margin:20px 0}.panorama h3{margin-top:0}
 .quote{font:italic 23px/1.45 'Cormorant Garamond',serif;color:var(--wine);padding:22px 26px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:25px 0}
+
+.story-photo{display:flex;align-items:center;gap:18px;max-width:560px;margin:12px 0 24px;padding:12px 15px;background:linear-gradient(135deg,#eee6d6,#fbf6eb);border:1px solid #d8c8a9;border-radius:16px;box-shadow:0 7px 20px rgba(49,37,25,.07)}
+.story-photo img{display:block;flex:0 0 34%;width:34%;max-width:190px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;box-shadow:0 4px 12px rgba(37,28,21,.14)}
+.story-photo figcaption{font-size:12px;line-height:1.55;color:#6b5b4b}
+.story-photo figcaption span{display:block;margin-bottom:5px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#95764c;font-weight:700}
+.story-photo figcaption strong{display:block;margin-bottom:5px;font:600 21px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--wine)}
+.story-photo.self-photo img{flex-basis:128px;width:128px;max-width:128px;aspect-ratio:4/5;object-position:center 25%}
+
 .pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid #cbb98e}.pager span{font-size:10px;color:var(--muted)}
 .footer{font-size:10px;color:#827464;margin-top:26px;text-align:center}
 @media(max-width:850px){.shell{display:block;padding:9px}aside{position:relative;top:0;max-height:none;margin-bottom:10px}nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px;overflow:auto}.page{min-height:75vh;padding:24px 18px}.cover{padding:30px 20px}h1{font-size:44px}}
@@ -32,7 +40,7 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 <div class="progress"><span id="progress"></span></div>
 <div class="shell">
 <aside><div class="brand">Между строк</div><div class="side-sub">Личная книга · декабрь 2026 — март 2027</div><nav id="nav"></nav>
-<div class="side-actions"><button onclick="window.print()">Печать / PDF</button><button onclick="location.href='alla-three-men-audio-script.md'">Аудиосценарий</button></div></aside>
+<div class="side-actions"><button onclick="window.print()">Печать / PDF</button><button onclick="window.open('https://github.com/alla83239-coder/dva-puti/blob/main/alla-three-men/audio-script.md','_blank','noopener')">Аудиосценарий</button></div></aside>
 <main id="book">
 <section class="page cover active" data-title="Обложка"><div class="eyebrow">Личная история · три дороги</div><div class="ornament">✧ ✦ ✧</div><h1>Три мужчины.<br>Три истории.<br>Мой выбор</h1><div class="subtitle">Путь к взаимности начинается с возвращения к себе</div><p class="lead">Большой панорамный разбор личной жизни на период с середины декабря 2026 года по март 2027 года. Три разные истории, одна главная развилка и возможность четвёртого пути.</p><div class="ornament">❧</div><div class="meta">Между строк · личная книга</div><div class="pager"><span>01 · Начало</span><button onclick="go(1)">Открыть книгу →</button></div></section>
 
@@ -50,6 +58,7 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 
 <section class="page" data-title="Коля · индивидуальная история"><div class="eyebrow">Глава II · история первая</div><h2>Коля — связь, в которой переплетены чувства и жизненная конструкция</h2>
 <p class="chapter-intro">Здесь речь идёт не только о романтическом интересе. В этой истории переплетены общий уклад, ответственность, бытовые и семейные обстоятельства, практическая опора и эмоциональные ожидания.</p>
+<figure class="story-photo"><img src="assets/kolya-card.jpg" alt="Образ из личного дневника для истории с Колей" loading="lazy"><figcaption><span>Из личного дневника</span><strong>История с Колей</strong>Образ общей жизни, привычного уклада и вопросов, которые важно проговорить.</figcaption></figure>
 <div class="entry"><h4>Как он может воспринимать тебя</h4><p>Возможен образ женщины, с которой связаны дом, устойчивость и совместные усилия. Здесь могут присутствовать притяжение, уважение к твоей силе и ценность уже созданной конструкции. Но признание общей жизни не обязательно означает полноценную эмоциональную близость.</p></div>
 <div class="entry"><h4>Что ты сама чувствуешь</h4><p>В чувствах смешиваются неясность, настороженность и потребность в надёжности. Ты можешь видеть в нём практическую опору и одновременно задаваться вопросом, насколько эта опора отвечает твоим эмоциональным потребностям. Важно не обесценивать реальные обстоятельства, но и не подменять ими вопрос о качестве личных отношений.</p></div>
 <div class="entry"><h4>Как он может проявляться</h4><p>Возможны завершение одного этапа, внезапный импульс начать заново и возвращение к сильной привязанности или привычному взаимодействию. Без изменения самой модели это рискует стать повторением старого круга.</p></div>
@@ -63,6 +72,7 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 
 <section class="page" data-title="Вова · индивидуальная история"><div class="eyebrow">Глава III · история вторая</div><h2>Вова — притяжение, ожидание и возможность нового начала</h2>
 <p class="chapter-intro">Здесь сильнее тема интереса, ожидания проявления и представления о возможном сближении. Но рядом с притяжением заметны защита, противоречия и необходимость прояснения.</p>
+<figure class="story-photo"><img src="assets/vova-card-banner.webp" alt="Образ из личного дневника для истории с Вовой" loading="lazy"><figcaption><span>Из личного дневника</span><strong>История с Вовой</strong>Возможность нового сближения — с проверкой интереса реальными поступками.</figcaption></figure>
 <div class="entry"><h4>Как он может воспринимать тебя</h4><p>Могут сочетаться наблюдение, удерживание собственной позиции и образ эмоционально благополучного союза. Это не доказывает готовность к такому союзу: перспектива в воображении и реальные действия — не одно и то же.</p></div>
 <div class="entry"><h4>Что ты сама чувствуешь</h4><p>Твои чувства выглядят более ясными и собранными. В них может быть радость от возможности контакта, интерес к надёжности и желание честности. Важно понять, насколько вы совпадаете по ожиданиям и способен ли человек быть последовательным.</p></div>
 <div class="entry"><h4>Что мешает проявляться</h4><p>Заметно противоречие между импульсом и взаимностью. Может присутствовать желание действовать, но одновременно — избегание прямоты, опасение уязвимости или стремление сохранить свободу манёвра. Отсутствие действий нельзя автоматически объяснять глубиной скрытых чувств.</p></div>
@@ -76,6 +86,7 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 
 <section class="page" data-title="Слава · индивидуальная история"><div class="eyebrow">Глава IV · история третья</div><h2>Слава — незавершённость, память и эмоциональная сила прошлого</h2>
 <p class="chapter-intro">Здесь значима не только сама связь, но и незавершённость истории. Долгая пауза и отсутствие ясного завершения могут сохранять внутри образ отношений, которые так и не получили ответа.</p>
+<figure class="story-photo"><img src="assets/slava.jpg" alt="Образ из личного дневника для истории со Славой" loading="lazy"><figcaption><span>Из личного дневника</span><strong>История со Славой</strong>Память о прошлом и вопрос о том, может ли оно получить честное продолжение.</figcaption></figure>
 <div class="entry"><h4>Что связывает сейчас</h4><p>Между прошлым и возможным будущим находится серьёзный разрыв. Ты уже живёшь другой жизнью, и прежнюю конструкцию нельзя просто восстановить. Если контакт состоится, это будет встреча двух сегодняшних людей.</p></div>
 <div class="entry"><h4>Как он может воспринимать тебя</h4><p>Возможны внимание к твоей жизни, удерживание дистанции и размышление о перспективе. Но это не подтверждает готовность действовать. Закрытость может сохраняться даже при интересе.</p></div>
 <div class="entry"><h4>Что ты сама чувствуешь</h4><p>Есть желание реального, надёжного и последовательного партнёрства. Возможно, хочется не просто вернуть человека, а получить шанс на зрелую связь, в которой есть основа, конкретные действия и будущее.</p></div>
@@ -88,6 +99,7 @@ p{margin:0 0 14px}.chapter-intro{font-style:italic;color:#746556;padding-left:16
 <div class="pager"><button onclick="go(4)">← Назад</button><span>06</span><button onclick="go(6)">Далее →</button></div></section>
 
 <section class="page" data-title="Ты сама"><div class="eyebrow">Глава V · центр расклада</div><h2>Самое важное — ты сама</h2>
+<figure class="story-photo self-photo"><img src="assets/alla-portrait.webp" alt="Портрет из личного дневника" loading="lazy"><figcaption><span>Центр этой истории</span><strong>Ты сама</strong>Не выбор между чужими ожиданиями, а возвращение к собственной жизни и опоре.</figcaption></figure>
 <p>Тебе не хватает уверенности в собственном будущем. Ты уже видишь необходимость самостоятельной опоры, но неизвестность может пугать. Поэтому знакомая, пусть и неудовлетворительная ситуация иногда кажется безопаснее, чем свободное пространство, в котором пока ничего не определено.</p>
 <p>Ты хочешь не отношений ради того, чтобы не быть одной. Тебе нужен полноценный союз, семейное благополучие, эмоциональное удовлетворение и ощущение, что рядом человек, с которым можно строить жизнь. Прошлая боль не отменяет этого желания, но может влиять на выбор и ожидания.</p>
 <p>Надежда может смешиваться с реальностью там, где ты удерживаешь привычное и одновременно ждёшь будущего. Внутри сталкиваются два стремления: не потерять то, что уже есть, и наконец получить то, чего не хватает.</p>
