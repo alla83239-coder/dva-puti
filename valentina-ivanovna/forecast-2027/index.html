@@ -9,46 +9,62 @@
 :root{--ink:#29344a;--muted:#758098;--gold:#bd9659;--gold2:#e8c98e;--navy:#101c35;--paper:#f6f0e5;--paper2:#eee4d3;--line:#d5c19d}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Montserrat,Arial,sans-serif}
 body{background:radial-gradient(ellipse at top,#34486d,#111d36 62%,#091225);color:var(--ink)}
-.shell{max-width:1380px;margin:auto;padding:22px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;min-height:100vh}
-aside{color:#eadfc9;padding:18px 8px;position:sticky;top:18px;height:calc(100vh - 36px);overflow:auto}
+.shell{max-width:1380px;margin:auto;padding:12px;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:14px;min-height:100dvh}
+aside{color:#eadfc9;padding:12px 6px;position:sticky;top:12px;height:calc(100dvh - 24px);overflow:auto}
 .brand{font:600 30px 'Cormorant Garamond',serif;color:#f1d49b;margin-bottom:3px}
-.sub{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#b9a17c;margin-bottom:22px}
-.nav a{display:block;color:#d9d0c0;text-decoration:none;padding:11px 12px;margin:3px 0;border-left:2px solid transparent;font-size:11px;line-height:1.45}
+.sub{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#b9a17c;margin-bottom:16px}
+.nav a{display:block;color:#d9d0c0;text-decoration:none;padding:8px 10px;margin:2px 0;border-left:2px solid transparent;font-size:10px;line-height:1.35}
 .nav a.active,.nav a:hover{color:#fff3d9;border-left-color:#e0bb77;background:#ffffff0b}
-.nav small{display:block;font-size:8px;letter-spacing:1.5px;color:#ac9877;margin-bottom:3px;text-transform:uppercase}
-.tools{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
-.tools a{display:block;text-decoration:none;color:#f8e9c9;border:1px solid #8e744d;padding:10px 12px;font-size:10px;letter-spacing:.3px;background:#ffffff08}
+.nav small{display:block;font-size:8px;letter-spacing:1.2px;color:#ac9877;margin-bottom:2px;text-transform:uppercase}
+.tools{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.tools a{display:block;text-decoration:none;color:#f8e9c9;border:1px solid #8e744d;padding:8px 10px;font-size:9px;letter-spacing:.2px;background:#ffffff08}
 .tools a:hover{background:#ffffff18}
-.quote{font:italic 17px 'Cormorant Garamond',serif;color:#c5b28f;line-height:1.5;margin-top:24px}
-main{min-width:0;background:var(--paper);box-shadow:0 18px 65px #0008;position:relative;overflow:hidden}
+.quote{font:italic 16px 'Cormorant Garamond',serif;color:#c5b28f;line-height:1.42;margin-top:16px}
+main{min-width:0;background:var(--paper);box-shadow:0 12px 38px #0006;position:relative;overflow:hidden}
 main:before{content:"";position:absolute;inset:13px;border:1px solid var(--line);pointer-events:none;z-index:1}
-.page{position:relative;min-height:calc(100vh - 44px);padding:65px clamp(28px,6vw,88px) 48px;display:flex;flex-direction:column;background:linear-gradient(rgba(250,247,240,.95),rgba(250,247,240,.97)),url("cover.svg") center/cover no-repeat}
-.page.cover{min-height:calc(100vh - 44px);padding:0;text-align:center;justify-content:center;align-items:center;color:#fff0d2;background:linear-gradient(#0b1730a8,#0b1730b5),url("cover.svg") center/cover no-repeat}
-.cover-inner{max-width:760px;padding:70px 26px;position:relative;z-index:2}
+.page{position:relative;min-height:0;padding:32px clamp(24px,4vw,54px) 22px;display:flex;flex-direction:column;background:linear-gradient(rgba(250,247,240,.95),rgba(250,247,240,.97)),url("cover.svg") center/cover no-repeat}
+.page.cover{min-height:min(760px,calc(100dvh - 24px));padding:0;text-align:center;justify-content:center;align-items:center;color:#fff0d2;background:linear-gradient(#0b1730a8,#0b1730b5),url("cover.svg") center/cover no-repeat}
+.cover-inner{max-width:760px;padding:42px 26px;position:relative;z-index:2}
 .cover .eyebrow{color:#e0c18a}
 .cover h1{font:600 clamp(54px,8vw,100px)/.88 'Cormorant Garamond',serif;color:#f2d69f;margin:18px 0 12px;text-shadow:0 5px 28px #0009}
 .cover h2{font:500 clamp(22px,3vw,34px) 'Cormorant Garamond',serif;color:#fff2d6;margin:0}
-.cover .gold-line{width:100px;height:1px;background:#d7b16e;margin:32px auto}
+.cover .gold-line{width:82px;height:1px;background:#d7b16e;margin:22px auto}
 .cover .date{font-size:11px;letter-spacing:3px;color:#dfc89f}
-.cover .cover-copy{font:italic 22px/1.5 'Cormorant Garamond',serif;color:#e4d8c0;margin:40px auto 0;max-width:560px}
+.cover .cover-copy{font:italic 20px/1.45 'Cormorant Garamond',serif;color:#e4d8c0;margin:24px auto 0;max-width:560px}
 .eyebrow{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;color:#aa864d}
-h2.chapter{font:600 clamp(35px,4vw,51px)/1.02 'Cormorant Garamond',serif;color:#28334a;margin:15px 0 20px}
-.rule{width:76px;height:1px;background:var(--gold);margin:16px 0 28px}
-.content{max-width:720px}
-.content p{font:400 19px/1.62 'Cormorant Garamond',serif;color:#30384a;margin:0 0 13px}
-.content h3{font:600 25px 'Cormorant Garamond',serif;color:#84653a;margin:23px 0 10px}
-.note{margin-top:24px;padding:16px 18px;background:#eee3d1;border-left:2px solid var(--gold)}
-.note summary{cursor:pointer;list-style:none;font:600 10px Montserrat;color:#8b7049;letter-spacing:.5px}.note summary::-webkit-details-marker{display:none}.note[open] summary{margin-bottom:12px}.note label{display:block;font-size:9px;letter-spacing:1.5px;color:#8b7049;margin-bottom:8px}
-.note textarea{width:100%;min-height:84px;resize:vertical;border:1px solid #cbb58e;background:#faf6ed;padding:12px;color:var(--ink);font:17px 'Cormorant Garamond',serif}
-.note-actions{display:flex;gap:12px;align-items:center;margin-top:9px}
+h2.chapter{font:600 clamp(31px,3.4vw,43px)/1.02 'Cormorant Garamond',serif;color:#28334a;margin:8px 0 11px}
+.rule{width:58px;height:1px;background:var(--gold);margin:7px 0 15px}
+.content{max-width:900px}
+.content p{font:400 19px/1.5 'Cormorant Garamond',serif;color:#30384a;margin:0 0 9px}
+.content h3{font:600 22px 'Cormorant Garamond',serif;color:#84653a;margin:14px 0 6px}
+.note{margin-top:14px;padding:11px 13px;background:#eee3d1;border-left:2px solid var(--gold)}
+.note label{display:block;font-size:9px;letter-spacing:1.3px;color:#8b7049;margin-bottom:6px}
+.note textarea{display:block;width:100%;min-height:92px;resize:vertical;border:1px solid #cbb58e;background:#faf6ed;padding:9px 11px;color:var(--ink);font:16px/1.45 'Cormorant Garamond',serif;border-radius:2px}
+.note-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:7px}
 .note-actions button{background:#23324d;color:#f6e5c4;border:1px solid #b18c52;padding:9px 16px;font:600 10px Montserrat;cursor:pointer}
 .note-actions span{font-size:10px;color:#78806b}
-.footer{margin-top:auto;padding-top:35px;display:flex;justify-content:space-between;color:#9a8667;font-size:9px;letter-spacing:1.3px}
+.footer{margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;color:#9a8667;font-size:9px;letter-spacing:1.2px;border-top:1px solid #e3d7c3}
 .controls{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#e8ddca;border-top:1px solid #d2bd97;position:sticky;bottom:0;z-index:3}
 .controls button{border:1px solid #b39360;background:#f8f1e4;color:#34405a;padding:10px 17px;cursor:pointer;font:600 10px Montserrat}
 .controls button:hover{background:#e8d8ba}.controls button:disabled{opacity:.35;cursor:not-allowed}
 .progress{font-size:9px;color:#7e715b;letter-spacing:1px}
-@media(max-width:820px){.shell{display:block;padding:0}aside{position:relative;top:auto;height:auto;max-height:none;padding:15px 18px}.brand{font-size:25px}.sub{margin-bottom:13px}.tools{flex-direction:row;flex-wrap:wrap}.tools a{flex:1 1 155px;text-align:center}.nav{display:flex;overflow-x:auto;gap:5px}.nav a{flex:0 0 170px;border-left:0;border-bottom:2px solid transparent}.nav a.active{border-bottom-color:#e0bb77}main{min-height:82vh}.page{min-height:82vh;padding:42px 25px 32px}.page.cover{padding:0}.content{max-width:100%}.content p{font-size:18px;line-height:1.55}.controls{padding:11px}.controls button{padding:9px 10px}}
+@media(max-width:820px){
+.shell{display:block;width:100%;padding:0;min-height:100dvh}
+aside{position:sticky;z-index:10;top:0;width:100%;height:auto;max-height:none;overflow:visible;padding:9px 14px 7px;background:#101b33;box-shadow:0 5px 16px #0003}
+.brand{font-size:23px;line-height:1.1}.sub{font-size:8px;letter-spacing:1.2px;margin:2px 0 8px}
+.tools{flex-direction:row;flex-wrap:nowrap;gap:7px;margin:0 0 7px}.tools a{flex:1 1 0;min-width:0;padding:8px 7px;text-align:center;font-size:9px;line-height:1.25}
+.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:4px;padding:0 0 5px;max-width:100%;scrollbar-width:thin;scrollbar-color:#9c8054 #25324a;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.nav a{flex:0 0 155px;max-width:155px;border-left:0;border-bottom:2px solid transparent;padding:6px 8px;margin:0;font-size:10px;line-height:1.25;white-space:normal}
+.nav a.active{border-bottom-color:#e0bb77}.nav small{font-size:7px;margin-bottom:2px}
+.quote{display:none}main{width:100%;min-height:0;box-shadow:none}.page{width:100%;min-height:0;padding:22px 18px 15px}.page.cover{min-height:calc(100svh - 164px);padding:12px 0}.cover-inner{padding:24px 18px}.cover h1{font-size:clamp(48px,12vw,70px);line-height:.95}.cover h2{font-size:clamp(22px,6vw,29px)}.cover .date{font-size:9px;letter-spacing:1.7px}.cover .cover-copy{font-size:19px;margin-top:20px;line-height:1.4}
+h2.chapter{font-size:clamp(30px,8vw,39px);line-height:1.04;margin:6px 0 9px}.eyebrow{font-size:8px;letter-spacing:1.6px}.rule{margin:6px 0 12px}.content{max-width:100%}.content p{font-size:18px;line-height:1.48;margin-bottom:8px}.content h3{font-size:20px;margin:12px 0 5px}
+.note{margin-top:11px;padding:10px}.note textarea{min-height:88px;font-size:16px}.note-actions button{min-height:40px;padding:9px 13px}.note-actions span{font-size:9px}
+.footer{margin-top:10px;padding-top:8px;font-size:8px}
+.controls{position:sticky;bottom:0;z-index:12;padding:9px 12px max(9px,env(safe-area-inset-bottom));gap:10px;background:#e8ddca;box-shadow:0 -4px 14px #0001}.controls button{min-height:42px;min-width:94px;padding:9px 11px;font-size:10px}.progress{font-size:9px;white-space:nowrap}
+}
+@media(max-width:480px){aside{padding:8px 11px 6px}.brand{font-size:21px}.tools a{font-size:8px;padding:7px 5px}.nav a{flex-basis:138px;max-width:138px}.page{padding:18px 14px 13px}.cover-inner{padding:20px 14px}.cover .eyebrow{font-size:8px}.cover .cover-copy{font-size:18px}.content p{font-size:17px;line-height:1.48}.note textarea{min-height:82px}.controls button{min-width:82px;font-size:9px}.progress{font-size:8px}}
+@media(orientation:landscape) and (max-width:820px){.page.cover{min-height:calc(100svh - 142px)}.cover-inner{padding:14px}.cover h1{font-size:44px}.cover .cover-copy{margin-top:12px;font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -89,21 +105,21 @@ function renderNav(){
   const label=i===0?'Открытие книги':c[1];
   return '<a href="#" data-i="'+i+'" class="'+(i===index?'active':'')+'"><small>'+(i===0?'ОБЛОЖКА':'РАЗДЕЛ '+String(i).padStart(2,'0'))+'</small>'+esc(label)+'</a>';
  }).join('');
- nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(Number(a.dataset.i));});});
+ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(Number(a.dataset.i));});});const active=nav.querySelector('a.active');if(active&&window.matchMedia('(max-width:820px)').matches)active.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
 }
 function render(){
  renderNav();
  if(index===0){
   page.className='page cover';
-  page.innerHTML='<div class="cover-inner"><div class="eyebrow">Личная книга о Вашем 2027 годе</div><h1>'+cover[1]+'</h1><h2>'+cover[2]+'</h2><div class="gold-line"></div><div class="date">'+cover[3]+' · '+cover[4]+'</div><p class="cover-copy">Время спокойно подвести итоги, сохранить важное и выбрать, каким Вы хотите видеть следующий этап жизни.</p></div><div class="footer" style="position:absolute;bottom:42px;left:8%;right:8%;color:#d7c49c"><span>ЛИЧНАЯ КНИГА</span><span>2027</span></div>';
+  page.innerHTML='<div class="cover-inner"><div class="eyebrow">Личная книга о Вашем 2027 годе</div><h1>'+cover[1]+'</h1><h2>'+cover[2]+'</h2><div class="gold-line"></div><div class="date">'+cover[3]+' · '+cover[4]+'</div><p class="cover-copy">Время спокойно подвести итоги, сохранить важное и выбрать, каким Вы хотите видеть следующий этап жизни.</p></div><div class="footer" style="position:absolute;bottom:22px;left:8%;right:8%;color:#d7c49c"><span>ЛИЧНАЯ КНИГА</span><span>2027</span></div>';
  }else{
   const c=chapters[index];
   page.className='page';
-  page.innerHTML='<div class="eyebrow">Валентина Ивановна · личный прогноз на 2027 год</div><h2 class="chapter">'+esc(c[1])+'</h2><div class="rule"></div><div class="content">'+contentHtml(c[2])+'</div><details class="note"><summary>Оставить заметку к этому разделу</summary><label>МОИ РАЗМЫШЛЕНИЯ</label><textarea id="note" placeholder="Запишите мысли или решения, к которым хочется вернуться..."></textarea><div class="note-actions"><button type="button" id="save">Сохранить</button><span id="status">Заметки хранятся в этом браузере</span></div></details><div class="footer"><span>ВАЛЕНТИНА ИВАНОВНА</span><span>'+String(index+1).padStart(2,'0')+'</span></div>';
+  page.innerHTML='<div class="eyebrow">Валентина Ивановна · личный прогноз на 2027 год</div><h2 class="chapter">'+esc(c[1])+'</h2><div class="rule"></div><div class="content">'+contentHtml(c[2])+'</div><section class="note"><label for="note">МЕСТО ДЛЯ ВАШИХ ЗАМЕТОК</label><textarea id="note" aria-label="Личные заметки к разделу" placeholder="Запишите мысли, важные события или решения..."></textarea><div class="note-actions"><button type="button" id="save">Сохранить заметку</button><span id="status">Сохраняется в этом браузере</span></div></section><div class="footer"><span>ВАЛЕНТИНА ИВАНОВНА</span><span>'+String(index+1).padStart(2,'0')+'</span></div>';
   const field=page.querySelector('#note');const status=page.querySelector('#status');const key='valentina-forecast-2027-note-'+index;
   try{field.value=localStorage.getItem(key)||'';}catch(e){}
   page.querySelector('#save').addEventListener('click',function(){try{localStorage.setItem(key,field.value);status.textContent='Сохранено в этом браузере';}catch(e){status.textContent='Браузер не разрешил сохранить заметку';}});
-  field.addEventListener('input',function(){status.textContent='Есть несохранённые изменения';});
+  field.addEventListener('input',function(){try{localStorage.setItem(key,field.value);status.textContent='Сохранено автоматически';}catch(e){status.textContent='Нажмите «Сохранить заметку»';}});
  }
  document.getElementById('progress').textContent=(index+1)+' / '+chapters.length;
  document.getElementById('prev').disabled=index===0;
@@ -112,6 +128,7 @@ function render(){
 function go(i){index=(i+chapters.length)%chapters.length;render();window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('prev').addEventListener('click',function(){if(index>0)go(index-1);});
 document.getElementById('next').addEventListener('click',function(){go(index===chapters.length-1?0:index+1);});
+document.addEventListener('keydown',function(e){if(e.target&&(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))return;if(e.key==='ArrowRight')go(Math.min(chapters.length-1,index+1));if(e.key==='ArrowLeft')go(Math.max(0,index-1));});
 render();
 })();
 </script>
