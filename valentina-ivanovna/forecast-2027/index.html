@@ -34,11 +34,11 @@ main:before{content:"";position:absolute;inset:13px;border:1px solid var(--line)
 .eyebrow{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;color:#aa864d}
 h2.chapter{font:600 clamp(35px,4vw,51px)/1.02 'Cormorant Garamond',serif;color:#28334a;margin:15px 0 20px}
 .rule{width:76px;height:1px;background:var(--gold);margin:16px 0 28px}
-.content{max-width:900px}
-.content p{font:400 20px/1.68 'Cormorant Garamond',serif;color:#30384a;margin:0 0 15px}
+.content{max-width:720px}
+.content p{font:400 19px/1.62 'Cormorant Garamond',serif;color:#30384a;margin:0 0 13px}
 .content h3{font:600 25px 'Cormorant Garamond',serif;color:#84653a;margin:23px 0 10px}
 .note{margin-top:24px;padding:16px 18px;background:#eee3d1;border-left:2px solid var(--gold)}
-.note label{display:block;font-size:9px;letter-spacing:1.5px;color:#8b7049;margin-bottom:8px}
+.note summary{cursor:pointer;list-style:none;font:600 10px Montserrat;color:#8b7049;letter-spacing:.5px}.note summary::-webkit-details-marker{display:none}.note[open] summary{margin-bottom:12px}.note label{display:block;font-size:9px;letter-spacing:1.5px;color:#8b7049;margin-bottom:8px}
 .note textarea{width:100%;min-height:84px;resize:vertical;border:1px solid #cbb58e;background:#faf6ed;padding:12px;color:var(--ink);font:17px 'Cormorant Garamond',serif}
 .note-actions{display:flex;gap:12px;align-items:center;margin-top:9px}
 .note-actions button{background:#23324d;color:#f6e5c4;border:1px solid #b18c52;padding:9px 16px;font:600 10px Montserrat;cursor:pointer}
@@ -48,7 +48,7 @@ h2.chapter{font:600 clamp(35px,4vw,51px)/1.02 'Cormorant Garamond',serif;color:#
 .controls button{border:1px solid #b39360;background:#f8f1e4;color:#34405a;padding:10px 17px;cursor:pointer;font:600 10px Montserrat}
 .controls button:hover{background:#e8d8ba}.controls button:disabled{opacity:.35;cursor:not-allowed}
 .progress{font-size:9px;color:#7e715b;letter-spacing:1px}
-@media(max-width:820px){.shell{display:block;padding:0}aside{position:relative;top:auto;height:auto;max-height:none;padding:15px 18px}.brand{font-size:25px}.sub{margin-bottom:13px}.tools{flex-direction:row;flex-wrap:wrap}.tools a{flex:1 1 155px;text-align:center}.nav{display:flex;overflow-x:auto;gap:5px}.nav a{flex:0 0 170px;border-left:0;border-bottom:2px solid transparent}.nav a.active{border-bottom-color:#e0bb77}main{min-height:82vh}.page{min-height:82vh;padding:42px 25px 32px}.page.cover{padding:0}.content p{font-size:19px}.controls{padding:11px}.controls button{padding:9px 10px}}
+@media(max-width:820px){.shell{display:block;padding:0}aside{position:relative;top:auto;height:auto;max-height:none;padding:15px 18px}.brand{font-size:25px}.sub{margin-bottom:13px}.tools{flex-direction:row;flex-wrap:wrap}.tools a{flex:1 1 155px;text-align:center}.nav{display:flex;overflow-x:auto;gap:5px}.nav a{flex:0 0 170px;border-left:0;border-bottom:2px solid transparent}.nav a.active{border-bottom-color:#e0bb77}main{min-height:82vh}.page{min-height:82vh;padding:42px 25px 32px}.page.cover{padding:0}.content{max-width:100%}.content p{font-size:18px;line-height:1.55}.controls{padding:11px}.controls button{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -95,11 +95,11 @@ function render(){
  renderNav();
  if(index===0){
   page.className='page cover';
-  page.innerHTML='<div class="cover-inner"><div class="eyebrow">Персональный нумерологический и арканный прогноз</div><h1>'+cover[1]+'</h1><h2>'+cover[2]+'</h2><div class="gold-line"></div><div class="date">'+cover[3]+' · '+cover[4]+'</div><p class="cover-copy">Две системы. Один год. Возможность по-новому увидеть свои ценности, отношения и следующий жизненный этап.</p></div><div class="footer" style="position:absolute;bottom:42px;left:8%;right:8%;color:#d7c49c"><span>ЛИЧНАЯ КНИГА</span><span>2027</span></div>';
+  page.innerHTML='<div class="cover-inner"><div class="eyebrow">Личная книга о Вашем 2027 годе</div><h1>'+cover[1]+'</h1><h2>'+cover[2]+'</h2><div class="gold-line"></div><div class="date">'+cover[3]+' · '+cover[4]+'</div><p class="cover-copy">Время спокойно подвести итоги, сохранить важное и выбрать, каким Вы хотите видеть следующий этап жизни.</p></div><div class="footer" style="position:absolute;bottom:42px;left:8%;right:8%;color:#d7c49c"><span>ЛИЧНАЯ КНИГА</span><span>2027</span></div>';
  }else{
   const c=chapters[index];
   page.className='page';
-  page.innerHTML='<div class="eyebrow">Валентина Ивановна · личный прогноз на 2027 год</div><h2 class="chapter">'+esc(c[1])+'</h2><div class="rule"></div><div class="content">'+contentHtml(c[2])+'</div><div class="note"><label>МОИ РАЗМЫШЛЕНИЯ</label><textarea id="note" placeholder="Запишите мысли, вопросы или решения, к которым хочется вернуться..."></textarea><div class="note-actions"><button type="button" id="save">Сохранить</button><span id="status">Заметки хранятся в этом браузере</span></div></div><div class="footer"><span>ВАЛЕНТИНА ИВАНОВНА</span><span>'+String(index+1).padStart(2,'0')+'</span></div>';
+  page.innerHTML='<div class="eyebrow">Валентина Ивановна · личный прогноз на 2027 год</div><h2 class="chapter">'+esc(c[1])+'</h2><div class="rule"></div><div class="content">'+contentHtml(c[2])+'</div><details class="note"><summary>Оставить заметку к этому разделу</summary><label>МОИ РАЗМЫШЛЕНИЯ</label><textarea id="note" placeholder="Запишите мысли или решения, к которым хочется вернуться..."></textarea><div class="note-actions"><button type="button" id="save">Сохранить</button><span id="status">Заметки хранятся в этом браузере</span></div></details><div class="footer"><span>ВАЛЕНТИНА ИВАНОВНА</span><span>'+String(index+1).padStart(2,'0')+'</span></div>';
   const field=page.querySelector('#note');const status=page.querySelector('#status');const key='valentina-forecast-2027-note-'+index;
   try{field.value=localStorage.getItem(key)||'';}catch(e){}
   page.querySelector('#save').addEventListener('click',function(){try{localStorage.setItem(key,field.value);status.textContent='Сохранено в этом браузере';}catch(e){status.textContent='Браузер не разрешил сохранить заметку';}});
