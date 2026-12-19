@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1700" role="img" aria-label="Ночное звёздное небо с золотой геометрической мандалой">
+<defs>
+ <radialGradient id="bg" cx="52%" cy="48%" r="80%"><stop offset="0" stop-color="#21365d"/><stop offset=".58" stop-color="#101d37"/><stop offset="1" stop-color="#070d1d"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#f8d994" stop-opacity=".42"/><stop offset="1" stop-color="#f8d994" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".42" stop-color="#d8ae68"/><stop offset="1" stop-color="#8c6437"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="1200" height="1700" fill="url(#bg)"/>
+<circle cx="610" cy="1110" r="510" fill="url(#glow)" filter="url(#blur)"/>
+<g fill="#f3d9a1" opacity=".8">
+ <circle cx="120" cy="180" r="2"/><circle cx="245" cy="290" r="3"/><circle cx="995" cy="170" r="2"/><circle cx="1080" cy="420" r="2"/><circle cx="160" cy="810" r="2"/><circle cx="1050" cy="760" r="3"/><circle cx="300" cy="1280" r="2"/><circle cx="920" cy="1430" r="2"/><circle cx="730" cy="210" r="2"/><circle cx="530" cy="380" r="1.8"/><circle cx="90" cy="1160" r="1.8"/><circle cx="1110" cy="1190" r="2"/>
+</g>
+<g stroke="url(#gold)" fill="none" opacity=".9">
+ <circle cx="600" cy="1110" r="380" stroke-width="2"/><circle cx="600" cy="1110" r="330" stroke-width="1.5" stroke-dasharray="3 12"/><circle cx="600" cy="1110" r="270" stroke-width="2"/>
+ <circle cx="600" cy="1110" r="205" stroke-width="1.5"/><circle cx="600" cy="1110" r="145" stroke-width="1.5"/>
+ <path d="M600 710V1510M200 1110H1000M317 827L883 1393M883 827L317 1393" stroke-width="1.4"/>
+ <path d="M600 775L690 1020L935 1110L690 1200L600 1445L510 1200L265 1110L510 1020Z" stroke-width="2"/>
+ <path d="M600 835C745 920 790 965 875 1110C790 1255 745 1300 600 1385C455 1300 410 1255 325 1110C410 965 455 920 600 835Z" stroke-width="1.5"/>
+ <path d="M600 900C730 1030 730 1190 600 1320C470 1190 470 1030 600 900Z" stroke-width="2"/>
+ <path d="M395 1110C510 995 690 995 805 1110C690 1225 510 1225 395 1110Z" stroke-width="2"/>
+</g>
+<g fill="url(#gold)">
+ <circle cx="600" cy="710" r="7"/><circle cx="600" cy="1510" r="7"/><circle cx="200" cy="1110" r="7"/><circle cx="1000" cy="1110" r="7"/>
+ <circle cx="317" cy="827" r="6"/><circle cx="883" cy="827" r="6"/><circle cx="317" cy="1393" r="6"/><circle cx="883" cy="1393" r="6"/><circle cx="600" cy="1110" r="12"/>
+</g>
+<g fill="none" stroke="#c69d60" opacity=".65" stroke-width="2">
+ <path d="M80 70C210 160 170 260 65 330M1120 65C1000 180 1040 270 1140 340M75 1600C190 1500 170 1430 80 1360M1125 1600C1010 1500 1030 1430 1120 1360"/>
+ <path d="M80 70q90 25 110 120q-60 -20 -110 -120M1120 65q-90 25 -110 120q60 -20 110 -120M75 1600q90 -25 110 -120q-60 20 -110 120M1125 1600q-90 -25 -110 -120q60 20 110 120"/>
+</g>
+<rect x="34" y="34" width="1132" height="1632" rx="8" fill="none" stroke="#cda96c" opacity=".55" stroke-width="2"/>
+<rect x="52" y="52" width="1096" height="1596" rx="5" fill="none" stroke="#cda96c" opacity=".22"/>
+</svg>
