@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Печатная версия — Мой 2027 год · Валентина Ивановна</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#29344a;--gold:#bd9659;--paper:#f6f0e5;--line:#d5c19d}
+*{box-sizing:border-box}body{margin:0;background:#101c35;color:var(--ink);font-family:Montserrat,Arial,sans-serif}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px;background:#101c35;border-bottom:1px solid #927548}
+.toolbar a,.toolbar button{display:inline-block;padding:10px 16px;border:1px solid #b18c52;background:#273957;color:#f8e9c9;text-decoration:none;font:600 10px Montserrat;cursor:pointer}
+#pages{max-width:1000px;margin:24px auto;padding:0 18px}
+.sheet{position:relative;background:linear-gradient(rgba(250,247,240,.96),rgba(250,247,240,.97)),url("cover.svg") center/cover no-repeat;margin:0 auto 22px;padding:54px 70px 45px;min-height:800px;box-shadow:0 15px 45px #0006;border:1px solid var(--line)}
+.sheet:before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
+.cover-sheet{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f7e6c6;background:linear-gradient(#0b1730a8,#0b1730b5),url("cover.svg") center/cover no-repeat;min-height:1120px}
+.cover-sheet h1{font:600 76px/.92 'Cormorant Garamond',serif;color:#f2d69f;margin:22px 0 12px}
+.cover-sheet h2{font:500 30px 'Cormorant Garamond',serif;color:#fff2d6;margin:0}
+.cover-sheet .date{margin-top:35px;font:600 11px Montserrat;letter-spacing:2px;color:#dfc89f}
+.cover-sheet p{font:italic 22px/1.5 'Cormorant Garamond',serif;color:#e4d8c0;max-width:560px;margin:40px auto}
+.eyebrow{font:600 9px Montserrat;letter-spacing:2px;text-transform:uppercase;color:#aa864d}
+h1{font:600 37px/1.05 'Cormorant Garamond',serif;color:#28334a;margin:14px 0 18px}
+.rule{width:76px;height:1px;background:var(--gold);margin:16px 0 25px}
+.content p{font:400 18px/1.55 'Cormorant Garamond',serif;color:#30384a;margin:0 0 12px;orphans:3;widows:3}
+.content h3{font:600 22px 'Cormorant Garamond',serif;color:#84653a;margin:18px 0 8px;break-after:avoid}
+.footer{display:flex;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid #d5c19d;font:9px Montserrat;letter-spacing:1px;color:#9a8667}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}
+ .toolbar{display:none!important}
+ #pages{max-width:none;margin:0;padding:0}
+ .sheet{width:210mm;min-height:297mm;margin:0;padding:17mm 18mm 15mm;box-shadow:none;border:0;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet:before{inset:8mm}
+ .cover-sheet{min-height:297mm}
+ .cover-sheet h1{font-size:58pt}
+ .cover-sheet h2{font-size:23pt}
+ .content p{font-size:11pt;line-height:1.35;margin-bottom:8px}
+ h1{font-size:25pt;margin:10px 0 14px}
+ .content h3{font-size:16pt;margin:12px 0 6px}
+ .sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+}
+</style></head>
+<body>
+<div class="toolbar"><a href="./">← К электронной книге</a><a href="../index.html">Матрица души</a><button type="button" onclick="window.print()">Печать / Сохранить в PDF</button></div>
+<main id="pages"></main>
+<script src="forecast-2027.js"></script>
+<script>
+(function(){
+const pages=document.getElementById('pages');
+function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
+function contentHtml(text){return String(text).split(/\n\s*\n/).map(function(block){const t=block.trim();if(!t)return '';if(t===t.toUpperCase()&&t.length<90&&/[А-ЯЁ]/.test(t))return '<h3>'+esc(t)+'</h3>';return '<p>'+esc(t).replace(/\n/g,'<br>')+'</p>';}).join('');}
+const cover='<section class="sheet cover-sheet"><div class="eyebrow">Персональный нумерологический и арканный прогноз</div><h1>Мой 2027 год</h1><h2>От завершения — к новому началу</h2><div class="date">ВАЛЕНТИНА ИВАНОВНА · 14 ФЕВРАЛЯ 1967 ГОДА</div><p>Две системы. Один год. Возможность по-новому увидеть свои ценности, отношения и следующий жизненный этап.</p></section>';
+const chapters=(window.valentinaForecastChapters||[]).map(function(c,i){return '<section class="sheet"><div class="eyebrow">ВАЛЕНТИНА ИВАНОВНА · ПРОГНОЗ НА 2027 ГОД · РАЗДЕЛ '+String(i+1).padStart(2,'0')+'</div><h1>'+esc(c[1])+'</h1><div class="rule"></div><div class="content">'+contentHtml(c[2])+'</div><div class="footer"><span>МОЙ 2027 ГОД</span><span>'+String(i+2).padStart(2,'0')+'</span></div></section>';}).join('');
+pages.innerHTML=cover+chapters;
+})();
+</script>
+</body></html>
