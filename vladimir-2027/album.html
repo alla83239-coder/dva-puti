@@ -19,7 +19,7 @@
 .section-title{display:flex;align-items:center;gap:14px;margin:32px 0 16px}.section-title:before,.section-title:after{content:"";height:1px;background:#c9ae7b;flex:1}.section-title span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8b6739}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .track{position:relative;padding:19px 20px 17px;border:1px solid #d5c29d;background:linear-gradient(135deg,#fffaf0,#f0e5d2);min-height:152px;display:flex;flex-direction:column}
-.track-top{display:flex;gap:13px;align-items:flex-start}.num{font:600 25px/1 'Cormorant Garamond',serif;color:#b18a4d;min-width:28px}.track h2{font:600 25px/1.05 'Cormorant Garamond',serif;color:#263746;margin:0 0 8px}.track p{font-size:11px;line-height:1.55;color:#776f63;margin:0}.track .state{margin-top:auto;padding-top:16px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#997543}
+.track-top{display:flex;gap:13px;align-items:flex-start}.num{font:600 25px/1 'Cormorant Garamond',serif;color:#b18a4d;min-width:28px}.track h2{font:600 25px/1.05 'Cormorant Garamond',serif;color:#263746;margin:0 0 8px}.track p{font-size:11px;line-height:1.55;color:#776f63;margin:0}.track .state{margin-top:auto;padding-top:16px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#997543}.track audio{width:100%;height:38px;margin-top:auto;padding-top:10px}
 .track.instrumental{grid-column:1/-1;min-height:0;background:#eee4d2;border-style:dashed}.instrumental .track h2{font-size:19px}
 .note{margin:22px 0 0;padding:14px 16px;border-left:3px solid #b68b4c;background:#efe4d0;color:#706451;font-size:11px;line-height:1.6}
 .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:15px;border-top:1px solid #c9ae7b;color:#8a7a60;font-size:9px;letter-spacing:1.4px}
@@ -39,14 +39,14 @@
 <p class="intro">У каждой истории свой голос. Некоторые звучат тихо, другие остаются с нами надолго. Этот альбом — моя музыкальная коллекция таких историй.</p>
 <div class="section-title"><span>Содержание альбома</span></div>
 <section class="tracks" aria-label="Композиции альбома">
-
-<article class="track"><div class="track-top"><div class="num">01</div><div><h2>Когда ты настоящий</h2><p>О редких мгновениях подлинной близости, которые меняют всё.</p></div></div><div class="state">Аудиозапись пока не найдена</div></article>
-<article class="track"><div class="track-top"><div class="num">02</div><div><h2>Между стеной и небом</h2><p>История о притяжении, преградах и пространстве между двумя людьми.</p></div></div><div class="state">Аудиозапись пока не найдена</div></article>
-<article class="track"><div class="track-top"><div class="num">03</div><div><h2>Незавершённые истории</h2><p>Заглавная композиция альбома — о том, что остаётся с нами после несостоявшихся финалов.</p></div></div><div class="state">Аудиозапись пока не найдена</div></article>
-<article class="track"><div class="track-top"><div class="num">04</div><div><h2>Я остаюсь с собою</h2><p>О возвращении к себе, собственной опоре и продолжении пути.</p></div></div><div class="state">Аудиозапись пока не найдена</div></article>
-<article class="track instrumental"><div class="track-top"><div class="num">05</div><div><h2>Я возвращался не случайно — Instrumental</h2><p>Инструментальная версия композиции.</p></div></div><div class="state">Инструментальная запись пока не найдена</div></article>
+<article class="track"><div class="track-top"><div class="num">01</div><div><h2>Когда ты настоящий</h2><p>О редких мгновениях подлинной близости, которые меняют всё.</p></div></div><audio controls preload="none" src="audio/Когда%20ты%20настоящий%20(1).mp3"></audio></article>
+<article class="track"><div class="track-top"><div class="num">02</div><div><h2>Между стеной и небом</h2><p>История о притяжении, преградах и пространстве между двумя людьми.</p></div></div><audio controls preload="none" src="audio/Между%20стеной%20и%20небом%20(1).mp3"></audio></article>
+<article class="track"><div class="track-top"><div class="num">03</div><div><h2>Мост из жалости</h2><p>О тонкой границе между состраданием, привязанностью и любовью.</p></div></div><audio controls preload="none" src="audio/Мост%20из%20жалости.mp3"></audio></article>
+<article class="track"><div class="track-top"><div class="num">04</div><div><h2>Незавершённые истории</h2><p>Заглавная композиция альбома — о том, что остаётся с нами после несостоявшихся финалов.</p></div></div><audio controls preload="none" src="audio/НЕЗАВЕРШЁННЫЕ%20ИСТОРИИ.mp3"></audio></article>
+<article class="track"><div class="track-top"><div class="num">05</div><div><h2>Я остаюсь с собою</h2><p>О возвращении к себе, собственной опоре и продолжении пути.</p></div></div><audio controls preload="none" src="audio/Я%20остаюсь%20с%20собою%20(1).mp3"></audio></article>
+<article class="track instrumental"><div class="track-top"><div class="num">06</div><div><h2>Я возвращался не случайно — Instrumental</h2><p>Инструментальная версия композиции.</p></div></div><audio controls preload="none" src="audio/%C2%ABЯ%20возвращался%20не%20случайно%C2%BB%20Instrumental.mp3"></audio></article>
 </section>
-<div class="note">Аудиофайлы пока не найдены. Когда они появятся, здесь можно будет включить прослушивание и скачивание композиций.</div>
+<div class="note">Все шесть композиций доступны для прослушивания прямо на этой странице.</div>
 <footer class="footer"><span>НЕЗАВЕРШЁННЫЕ ИСТОРИИ</span><span>АВТОРСКИЙ АЛЬБОМ · АЛЛА ОСИПЕНКО</span></footer>
 </main></div>
 </body></html>
