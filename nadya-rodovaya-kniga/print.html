@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Корни и крылья · Печатная версия Нади</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:18mm 17mm}
+*{box-sizing:border-box}
+body{margin:0;color:#302f28;font-family:Montserrat,Arial,sans-serif;background:#f4eedf}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:12px;padding:12px;background:#172720;color:#f4eedf}
+.toolbar button{border:1px solid #b58d57;background:#263d33;color:#f4eedf;padding:10px 16px;font:600 10px Montserrat;cursor:pointer}
+.cover{min-height:260mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always;break-after:page;padding:20mm}
+.cover-ornament{font:48pt 'Cormorant Garamond';color:#b58d57;margin:12mm 0}
+.cover-kicker{font:700 9pt Montserrat;letter-spacing:3px;color:#927346}
+.cover h1{font:600 52pt/.95 'Cormorant Garamond';color:#29392f;margin:10mm 0 5mm}
+.cover h2{font:500 22pt 'Cormorant Garamond';color:#795b35;margin:0}
+.cover .date{font:9pt Montserrat;letter-spacing:2px;color:#756e5e;margin-top:12mm}
+.cover p{font:italic 16pt/1.5 'Cormorant Garamond';max-width:130mm;color:#51452f;margin-top:14mm}
+.chapter{page-break-before:always;break-before:page}
+.chapter:first-child{page-break-before:auto}
+.eyebrow{font:700 8pt Montserrat;letter-spacing:2px;text-transform:uppercase;color:#927346}
+h1.chapter-title{font:600 30pt/1.04 'Cormorant Garamond';color:#29392f;margin:5mm 0}
+.rule{width:18mm;height:1px;background:#b58d57;margin:5mm 0 7mm}
+.lead{font:500 16pt/1.45 'Cormorant Garamond';color:#51452f;margin:0 0 7mm}
+.content{font:12pt/1.55 'Cormorant Garamond',serif;color:#34342d}
+.content p{margin:0 0 3.5mm}
+.content h3{font:600 18pt/1.1 'Cormorant Garamond';color:#795b35;margin:7mm 0 2.5mm;page-break-after:avoid}
+.content ul,.content ol{padding-left:7mm;margin:2mm 0 5mm}
+.content li{font:12pt/1.5 'Cormorant Garamond';margin-bottom:2mm}
+.content strong{color:#4a3926}
+.content .callout,.content .closing-quote{padding:4mm 5mm;margin:5mm 0;border-left:3px solid #b58d57;background:#e8ddc8;font:12pt/1.5 'Cormorant Garamond'}
+.content .number-table{display:grid;border-top:1px solid #cdbb98;margin:4mm 0 6mm}
+.content .number-row{display:grid;grid-template-columns:1fr 1.3fr 14mm;gap:3mm;padding:3mm 0;border-bottom:1px solid #cdbb98;font:9pt Montserrat}
+.content .lineage-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:5mm 0}
+.content .lineage-card{padding:4mm;border:1px solid #cdbb98;background:#eee3cf;break-inside:avoid}
+.content .lineage-card small{display:block;font:700 7pt Montserrat;letter-spacing:1px;color:#756e5e}
+.content .lineage-card strong{display:block;font:600 26pt 'Cormorant Garamond';color:#795b35}
+.content .lineage-card span{font:9pt Montserrat;color:#756e5e}
+.notes{margin-top:8mm;padding-top:3mm;border-top:1px solid #cdbb98;color:#927346;font:italic 12pt 'Cormorant Garamond'}
+.lines{height:22mm;margin-top:3mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7mm,#d5c3a7 7.1mm,#d5c3a7 7.25mm)}
+.signature{font-style:italic;color:#756e5e}
+@media screen{body{max-width:900px;margin:0 auto 40px;box-shadow:0 12px 40px #0002}.cover,.chapter{padding:35px 48px}.toolbar{position:sticky}}
+@media print{body{max-width:none;margin:0;background:#fff;box-shadow:none}.toolbar{display:none!important}.cover,.chapter{padding:0;background:#f4eedf;print-color-adjust:exact;-webkit-print-color-adjust:exact}.chapter{min-height:0}.content p{orphans:3;widows:3}.content .lineage-card,.content .callout{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()" type="button">Печать / Сохранить PDF</button></div>
+<section class="cover">
+ <div class="cover-kicker">ЛИЧНАЯ КНИГА · СЕМЕЙНАЯ ИСТОРИЯ</div>
+ <div class="cover-ornament">✧ ❦ ✧</div>
+ <h1 id="coverTitle">Корни и крылья</h1>
+ <h2 id="coverSubtitle"></h2>
+ <div class="date" id="coverDate"></div>
+ <p>О семье, памяти поколений, отношениях и твоём праве выбирать собственную жизнь.</p>
+</section>
+<div id="chapters"></div>
+<script src="book-data.js?v=20261226-purpose-1"></script>
+<script>
+(function(){
+ const book=window.nadyaBook;
+ const root=document.getElementById('chapters');
+ if(!book||!Array.isArray(book.chapters)){root.textContent='Не удалось загрузить книгу.';return;}
+ document.title=book.title+' · Печатная версия';
+ document.getElementById('coverTitle').textContent=book.title;
+ document.getElementById('coverSubtitle').textContent=book.subtitle;
+ document.getElementById('coverDate').textContent=book.name+' · '+book.birthDate;
+ book.chapters.forEach(chapter=>{
+  const section=document.createElement('section');
+  section.className='chapter';
+  section.innerHTML='<div class="eyebrow">'+chapter.kicker+'</div><h1 class="chapter-title">'+chapter.title+'</h1><div class="rule"></div><div class="lead">'+(chapter.lead||'')+'</div><div class="content">'+chapter.body+'</div><div class="notes">Мои заметки</div><div class="lines"></div>';
+  root.appendChild(section);
+ });
+})();
+</script>
+</body>
+</html>
