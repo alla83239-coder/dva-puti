@@ -13,8 +13,14 @@
 .wrap{max-width:1060px;margin:0 auto}.back{display:inline-flex;align-items:center;gap:9px;color:#f5e7c9;text-decoration:none;font-size:12px;padding:10px 15px;border:1px solid #a88b5d;background:#ffffff0b;margin-bottom:18px}
 .album{position:relative;background:var(--paper);min-height:80vh;padding:clamp(22px,5vw,58px);box-shadow:0 18px 55px #0007;overflow:hidden}
 .album:before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
-.hero{position:relative;min-height:280px;padding:clamp(28px,6vw,66px);display:flex;flex-direction:column;justify-content:center;text-align:center;color:#f8edda;background:linear-gradient(125deg,#14243266,#263f5966 55%,#8c4d2e66),url('cover-kletka.svg') center/cover}
-.kicker{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}h1{font:600 clamp(42px,7vw,76px)/.95 'Cormorant Garamond',serif;color:#f3d89f;margin:18px 0 12px}.subtitle{font:italic clamp(17px,2.4vw,23px)/1.4 'Cormorant Garamond',serif;color:#e8dfd1;max-width:650px;margin:0 auto}.rule{width:66px;height:1px;background:var(--gold);margin:22px auto}.byline{font-size:10px;letter-spacing:2px;color:#e5cc9b;text-transform:uppercase}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);background:none;padding:0;min-height:0}
+.cover-art{display:block;width:min(100%,680px);height:auto;aspect-ratio:1/1;object-fit:contain;margin:0 auto 28px;box-shadow:0 12px 32px #0003;border:1px solid #c9ae7b}
+.hero-copy{padding:0 12px 10px}
+.kicker{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#997543}
+h1{font:600 clamp(42px,7vw,76px)/.95 'Cormorant Garamond',serif;color:#263f59;margin:18px 0 12px}
+.subtitle{font:italic clamp(17px,2.4vw,23px)/1.4 'Cormorant Garamond',serif;color:#6b5b48;max-width:650px;margin:0 auto}
+.rule{width:66px;height:1px;background:var(--gold);margin:22px auto}
+.byline{font-size:10px;letter-spacing:2px;color:#997543;text-transform:uppercase}
 .intro{max-width:720px;margin:34px auto 28px;text-align:center;font:italic 20px/1.55 'Cormorant Garamond',serif;color:#51483b}
 .section-title{display:flex;align-items:center;gap:14px;margin:32px 0 16px}.section-title:before,.section-title:after{content:"";height:1px;background:#c9ae7b;flex:1}.section-title span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8b6739}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -23,7 +29,7 @@
 .track.instrumental{grid-column:1/-1;min-height:0;background:#eee4d2;border-style:dashed}.instrumental .track h2{font-size:19px}
 .note{margin:22px 0 0;padding:14px 16px;border-left:3px solid #b68b4c;background:#efe4d0;color:#706451;font-size:11px;line-height:1.6}
 .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:15px;border-top:1px solid #c9ae7b;color:#8a7a60;font-size:9px;letter-spacing:1.4px}
-@media(max-width:650px){body{padding:0}.back{margin:12px 12px 10px}.album{padding:12px;min-height:calc(100vh - 55px)}.album:before{inset:7px}.hero{min-height:250px;padding:30px 18px}.intro{font-size:18px;margin:26px 8px}.tracks{grid-template-columns:1fr;gap:10px}.track{min-height:132px;padding:16px}.track h2{font-size:24px}.track.instrumental{grid-column:auto}.footer{padding:14px 6px}}
+@media(max-width:650px){body{padding:0}.back{margin:12px 12px 10px}.album{padding:12px;min-height:calc(100vh - 55px)}.album:before{inset:7px}.hero{min-height:0;padding:0}.cover-art{width:min(100%,520px);margin-bottom:22px}.hero-copy{padding:0 8px}.intro{font-size:18px;margin:26px 8px}.tracks{grid-template-columns:1fr;gap:10px}.track{min-height:132px;padding:16px}.track h2{font-size:24px}.track.instrumental{grid-column:auto}.footer{padding:14px 6px}}
 </style>
 </head>
 <body>
@@ -31,11 +37,13 @@
 <a class="back" href="index.html">← Вернуться к книге Владимира</a>
 <main class="album">
 <header class="hero">
+<img class="cover-art" src="cover-kletka.svg" alt="Обложка музыкального альбома «Клетка из слов»">
+<div class="hero-copy">
 <div class="kicker">Музыкальный альбом · авторские песни</div>
-<h1>Незавершённые<br>истории</h1>
+<h1>Незавершённые истории</h1>
 <p class="subtitle">Эти песни — всё, что я не смогла сказать тебе вслух. В них — наша история, нежность, вопросы, боль и то, что продолжает звучать между строк.</p>
 <div class="rule"></div><div class="byline">А.А.</div>
-</header>
+</div></header>
 <p class="intro">Я собрала в этих песнях то, что не всегда удавалось сказать словами. Это моё личное посвящение тебе — не попытка что-то объяснить и не просьба о чём-либо, а моя правда, которой наконец нашлось место в музыке.</p>
 <div class="section-title"><span>Содержание альбома</span></div>
 <section class="tracks" aria-label="Композиции альбома">
