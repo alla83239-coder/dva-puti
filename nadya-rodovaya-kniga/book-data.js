@@ -24,12 +24,12 @@ window.nadyaBook = {
       title: "Твоя родовая схема",
       kicker: "Дата рождения · 29.09.2008",
       body: `
-        <p>Для начала зафиксируем расчёт, на котором построен весь разбор. В нашей системе мы складываем цифры даты рождения. Для дня, месяца и года используем простое сложение цифр, а затем полученные показатели соединяем в четыре родовые позиции.</p>
+        <p>В основе книги — твои личные показатели и четыре родовые позиции. Здесь мы оставим сами значения, чтобы ты могла легко ориентироваться в структуре разбора, не отвлекаясь на техническую часть вычислений.</p>
         <div class="number-table">
-          <div class="number-row"><span>День рождения</span><strong>2 + 9 = 11</strong><b>11</b></div>
-          <div class="number-row"><span>Месяц рождения</span><strong>0 + 9 = 9</strong><b>9</b></div>
-          <div class="number-row"><span>Год рождения</span><strong>2 + 0 + 0 + 8 = 10</strong><b>10</b></div>
-          <div class="number-row"><span>Личный итоговый код</span><strong>11 + 9 + 10 = 30 → 3 + 0</strong><b>3</b></div>
+          <div class="number-row"><span>День рождения</span><strong>Личный показатель</strong><b>11</b></div>
+          <div class="number-row"><span>Месяц рождения</span><strong>Личный показатель</strong><b>9</b></div>
+          <div class="number-row"><span>Год рождения</span><strong>Личный показатель</strong><b>10</b></div>
+          <div class="number-row"><span>Личный итоговый код</span><strong>Твоя индивидуальная опора</strong><b>3</b></div>
         </div>
         <h3>Четыре родовые позиции</h3>
         <div class="lineage-grid">
