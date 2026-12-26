@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#071b2b"/><stop offset=".48" stop-color="#173d52"/><stop offset=".76" stop-color="#b87549"/><stop offset="1" stop-color="#091d2b"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d89a61"/><stop offset=".22" stop-color="#28536a"/><stop offset="1" stop-color="#071b2b"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#98612f"/><stop offset=".5" stop-color="#ffe4a3"/><stop offset="1" stop-color="#b47b40"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ffe4b2" stop-opacity=".85"/><stop offset="1" stop-color="#f2a75e" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1200" height="1200" fill="url(#bg)"/>
+<circle cx="850" cy="690" r="330" fill="url(#sun)" filter="url(#blur)"/>
+<circle cx="850" cy="690" r="86" fill="#ffe0a6" opacity=".8"/>
+<path d="M0 730 Q150 700 300 730 T600 725 T900 720 T1200 700 V1200 H0Z" fill="url(#water)"/>
+<g fill="none" stroke="#f8d49a" opacity=".35">
+ <path d="M0 790 Q220 760 420 790 T820 790 T1200 770" stroke-width="4"/>
+ <path d="M0 850 Q200 830 420 850 T850 850 T1200 830" stroke-width="2"/>
+ <path d="M560 760 Q820 735 1080 780" stroke-width="3"/>
+</g>
+<!-- open cage, left side -->
+<g fill="none" stroke="url(#gold)" stroke-linecap="round">
+ <path d="M90 0 Q75 260 115 520 Q145 700 85 910" stroke-width="8" opacity=".9"/>
+ <path d="M250 0 Q215 230 250 430" stroke-width="7" opacity=".75"/>
+ <path d="M95 210 Q210 125 335 205" stroke-width="7"/>
+ <path d="M88 910 Q220 990 340 915" stroke-width="7"/>
+ <path d="M95 210 Q190 430 115 520" stroke-width="5"/>
+ <path d="M335 205 Q270 330 250 430" stroke-width="5"/>
+ <path d="M110 520 Q235 565 340 520" stroke-width="4" opacity=".6"/>
+ <path d="M335 205 Q450 280 475 430" stroke-width="5" opacity=".45"/>
+</g>
+<!-- drifting pages -->
+<g fill="#f3e5c7" opacity=".8">
+ <path d="M920 410 l105 -25 36 62 -107 26Z" transform="rotate(-12 990 435)"/>
+ <path d="M1040 555 l74 -20 26 45 -76 19Z" transform="rotate(15 1080 575)"/>
+ <path d="M770 515 l66 -17 22 42 -69 17Z" transform="rotate(-19 810 535)"/>
+</g>
+<g stroke="#9e8a6c" stroke-width="2" opacity=".6" fill="none"><path d="M940 423 l76 -18 M945 435 l60 -14 M1055 567 l45 -11"/></g>
+<!-- woman from behind -->
+<path d="M90 1200 Q125 1000 260 900 Q330 850 420 875 Q535 915 620 1200Z" fill="#111e2a"/>
+<path d="M160 1200 Q180 1030 280 910 Q340 840 420 860 Q510 880 555 1020 Q600 1110 620 1200Z" fill="#26313a"/>
+<ellipse cx="370" cy="740" rx="112" ry="155" fill="#bd8967"/>
+<path d="M260 745 Q220 570 335 520 Q455 500 490 660 Q515 800 440 885 Q440 780 365 770 Q310 770 290 855 Q255 830 260 745Z" fill="#4a2d21"/>
+<path d="M280 650 Q250 520 350 470 Q455 470 500 600 Q430 555 390 575 Q320 600 285 690Z" fill="#b87942"/>
+<path d="M278 620 Q265 505 360 470 Q460 475 495 585 Q450 530 390 550 Q330 570 300 650Z" fill="#d5a06a"/>
+<path d="M300 875 Q220 930 165 1060 Q275 1035 365 970 Q450 1030 570 1080 Q520 945 445 870Z" fill="#182632"/>
+<!-- light and title -->
+<rect width="1200" height="1200" fill="#061522" opacity=".13"/>
+<text x="790" y="185" text-anchor="middle" fill="#f6dfad" font-family="Georgia,serif" font-size="92" letter-spacing="5">КЛЕТКА</text>
+<text x="790" y="290" text-anchor="middle" fill="#f6dfad" font-family="Georgia,serif" font-size="92" letter-spacing="5">ИЗ СЛОВ</text>
+<path d="M570 330 H1010" stroke="url(#gold)" stroke-width="2"/>
+<text x="790" y="390" text-anchor="middle" fill="#f1d49d" font-family="Georgia,serif" font-size="27" letter-spacing="5">МУЗЫКАЛЬНОЕ ПОСВЯЩЕНИЕ</text>
+<text x="790" y="480" text-anchor="middle" fill="#f6dfad" font-family="Georgia,serif" font-size="58" font-style="italic">А.А.</text>
+<text x="790" y="1115" text-anchor="middle" fill="#e9d4b0" font-family="Georgia,serif" font-size="25" font-style="italic" opacity=".9">всё, что не было сказано вслух</text>
+<rect x="18" y="18" width="1164" height="1164" fill="none" stroke="#d7b477" stroke-width="2" opacity=".65"/>
+</svg>
