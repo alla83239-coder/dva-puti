@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1400">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10283c"/><stop offset=".48" stop-color="#526d7a"/><stop offset=".72" stop-color="#e4a66e"/><stop offset="1" stop-color="#172c3c"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#d99b69"/><stop offset=".2" stop-color="#496b78"/><stop offset="1" stop-color="#102536"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#9b6b32"/><stop offset=".5" stop-color="#ffe4a0"/><stop offset="1" stop-color="#b17c3d"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff5ce" stop-opacity=".95"/><stop offset="1" stop-color="#f6bd7a" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1400" height="1400" fill="url(#sky)"/>
+<circle cx="850" cy="730" r="290" fill="url(#sun)" filter="url(#glow)"/>
+<circle cx="850" cy="730" r="95" fill="#ffe1aa" opacity=".8"/>
+<path d="M0 820 Q220 780 430 830 T850 820 T1400 810 V1400 H0Z" fill="url(#sea)"/>
+<path d="M0 865 Q260 830 480 870 T920 865 T1400 850" fill="none" stroke="#f8d7a0" stroke-width="5" opacity=".45"/>
+<g fill="none" stroke="url(#gold)" stroke-width="8" opacity=".85">
+ <path d="M115 0 Q40 420 150 810 Q230 1100 90 1400"/>
+ <path d="M1285 0 Q1360 420 1250 810 Q1170 1100 1310 1400"/>
+ <path d="M115 0 Q700 120 1285 0"/>
+ <path d="M90 1400 Q700 1260 1310 1400"/>
+ <path d="M185 0 Q105 430 220 790"/>
+ <path d="M1215 0 Q1295 430 1180 790"/>
+</g>
+<g fill="none" stroke="#f7d99d" stroke-width="3" opacity=".7">
+ <path d="M230 80 Q500 20 690 95"/><path d="M760 80 Q980 25 1170 100"/>
+ <path d="M180 1040 Q410 1130 600 1080"/><path d="M810 1090 Q1050 1130 1220 1030"/>
+</g>
+<!-- figure -->
+<path d="M120 1400 Q190 1190 330 1110 Q410 1060 470 1080 Q535 1110 580 1200 Q640 1320 720 1400Z" fill="#d9c8b3"/>
+<path d="M265 1400 Q280 1200 350 1080 Q400 980 475 970 Q565 965 615 1085 Q665 1210 700 1400Z" fill="#b9a58f"/>
+<ellipse cx="470" cy="820" rx="118" ry="170" fill="#c69a72"/>
+<path d="M352 820 Q320 620 440 570 Q575 545 600 730 Q610 900 540 980 Q535 850 470 830 Q420 810 390 940 Q350 900 352 820Z" fill="#d9b27b"/>
+<path d="M365 690 Q320 500 455 460 Q595 470 625 650 Q570 580 515 600 Q450 620 405 720Z" fill="#f0d19a"/>
+<path d="M390 960 Q290 1070 210 1230 Q350 1190 445 1110 Q530 1180 675 1240 Q620 1070 545 965Z" fill="#efe3d2" opacity=".9"/>
+<!-- floating letters -->
+<g fill="#f6e5c4" opacity=".55" font-family="Georgia" font-size="26">
+ <text x="155" y="350" transform="rotate(-13 155 350)">я столько не сказала...</text>
+ <text x="1000" y="500" transform="rotate(10 1000 500)">и всё ещё помню</text>
+ <text x="900" y="1180" transform="rotate(-8 900 1180)">океан слов</text>
+</g>
+<rect x="0" y="0" width="1400" height="1400" fill="#081725" opacity=".12"/>
+<text x="790" y="280" text-anchor="middle" fill="#f8e7c2" font-family="Georgia,serif" font-size="92" letter-spacing="7">КЛЕТКА</text>
+<text x="790" y="390" text-anchor="middle" fill="#f8e7c2" font-family="Georgia,serif" font-size="92" letter-spacing="7">ИЗ СЛОВ</text>
+<path d="M510 440 H1070" stroke="url(#gold)" stroke-width="3"/>
+<text x="790" y="500" text-anchor="middle" fill="#f4d49b" font-family="Georgia,serif" font-size="34" font-style="italic">А.А.</text>
+<text x="700" y="1320" text-anchor="middle" fill="#e9d2ac" font-family="Arial,sans-serif" font-size="22" letter-spacing="8">МУЗЫКАЛЬНОЕ ПОСВЯЩЕНИЕ</text>
+</svg>
